@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#140d09">
+<title>Alana Lewis — Actor, Vancouver</title>
+<meta name="description" content="Alana Lewis, actor in Vancouver: film, television and commercial. Demo reel, portraits, stills and credits. Website concept, not her official site yet.">
+<!-- Package 3 · Editorial (round 5 2026-12-18, rebuilt from scratch: he didn't like the locket opening). Dark and warm, like a magazine feature.
+     DM Serif Display + Hanken Grotesk; espresso / umber / cream, ONE accent on clickables: warm amber #d89c5c.
+     Art: a painted umber studio backdrop (Gemini al5-editorial) behind the hero, Featured and Socials.
+     Hero: her tilted-head teal portrait (head to our left) large on the right, faded into the backdrop; the name set big across the bottom
+     like a cover line, over her shoulders, never her face; a thin rule + "Actor · Vancouver" and a round play link. Nav = a masthead:
+     italic name left, numbered index right (01 Reel boxed in amber … 06 Contact).
+     His section order: Featured (3 posters) → Reel → Portraits → About → Stills → Credits → Socials → Contact. Built from build_p3_r5.py. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/photos/teal-smile.webp" imagesrcset="assets/photos/teal-smile-800.webp 800w, assets/photos/teal-smile.webp 1024w" imagesizes="(max-width: 900px) 100vw, 60vw">
+<style>
+  :root {
+    --esp: #140d09; --umber: #2a1c13; --umber2: #3a271b; --cream: #f2e4cf; --mute: #c9b398; --amber: #d89c5c;
+    --serif: 'DM Serif Display', Georgia, serif; --sans: 'Hanken Grotesk', system-ui, sans-serif; --gutter: clamp(22px, 5vw, 84px); --navh: 70px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: var(--navh); background: var(--esp); }
+  body { margin: 0; background: var(--esp); color: var(--cream); font: 400 17px/1.65 var(--sans); overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: clamp(50px, 5.6vw, 88px); line-height: .98; }
+  .kick { display: flex; align-items: center; gap: 14px; font: 600 12px/1.4 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--mute); margin: 0 0 18px; }
+  .kick i { font: italic 400 15px/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--amber); }
+  .kick::after { content: ''; flex: 0 0 56px; height: 1px; background: rgba(242,228,207,.3); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 28px; border: 1.5px solid var(--amber); color: var(--cream);
+    font: 600 12px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; text-decoration: none; background: transparent; transition: background .35s, color .35s; cursor: pointer; }
+  .btn:hover { background: var(--amber); color: var(--esp); }
+  section { position: relative; }
+  .sec-head { max-width: 1280px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .sec-head .no { font: italic 400 clamp(60px, 7vw, 110px)/.8 var(--serif); color: rgba(216,156,92,.28); }
+
+  /* ---------- Nav: a magazine masthead (name left, numbered index right) ---------- */
+  .nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: var(--navh); display: flex; align-items: center; justify-content: space-between; gap: 30px;
+    padding: 0 var(--gutter); transition: background .4s, box-shadow .4s, transform .45s cubic-bezier(.3,.7,.2,1); }
+  .nav::after { content: ''; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; height: 1px; background: rgba(242,228,207,.22); transition: opacity .4s; }
+  .nav.solid { background: rgba(20,13,9,.95); } .nav.solid::after { left: 0; right: 0; background: rgba(216,156,92,.3); }
+  .nav.away { transform: translateY(-104%); }
+  .nav .nm { font: italic 400 26px/1 var(--serif); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+  .nav ol { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 34px); margin: 0; padding: 0; list-style: none; counter-reset: n; }
+  .nav ol a { display: inline-flex; align-items: baseline; gap: 7px; min-height: 44px; align-items: center; font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: var(--cream); }
+  .nav ol a::before { counter-increment: n; content: counter(n, decimal-leading-zero); font: italic 400 14px/1 var(--serif); letter-spacing: 0; color: var(--amber); }
+  .nav ol a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .nav ol a.reel-link { padding: 0 16px; min-height: 40px; border: 1.5px solid var(--amber); }
+  .nav ol a.reel-link:hover { background: var(--amber); color: var(--esp); text-decoration: none; }
+  .nav ol a.reel-link:hover::before { color: var(--esp); }
+  .menu-btn, .nav .m-reel { display: none; }
+  .sheet { position: fixed; z-index: 49; inset: 0; background: var(--esp); display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 0 var(--gutter);
+    opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; counter-reset: n; }
+  .sheet.open { opacity: 1; visibility: visible; }
+  .sheet a { font: 400 40px/1.3 var(--serif); text-decoration: none; display: flex; align-items: baseline; gap: 14px; }
+  .sheet a::before { counter-increment: n; content: counter(n, decimal-leading-zero); font: italic 400 18px var(--serif); color: var(--amber); }
+
+  /* ---------- Hero: cover ---------- */
+  .hero { position: relative; height: var(--screen, 100svh); min-height: 620px; overflow: hidden; isolation: isolate; background: var(--umber); }
+  .hero .bed { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+  .hero .bed-dark { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,13,9,.55), rgba(20,13,9,.1) 50%, rgba(20,13,9,0)), linear-gradient(rgba(20,13,9,0) 60%, rgba(20,13,9,.75)); }
+  .hph { position: absolute; z-index: 1; right: 4%; top: 0; bottom: 0; width: min(62%, calc(var(--screen, 100svh) * 1.08));
+    -webkit-mask: radial-gradient(farthest-side at 54% 38%, #000 50%, transparent 99%); mask: radial-gradient(farthest-side at 54% 38%, #000 50%, transparent 99%); }
+  /* r6: the crop slides left inside the oval (photo 120% of the frame, pinned to its left edge), so she sits further right in it; the frame itself stays put */
+  .hph img { width: 120%; max-width: none; height: 100%; object-fit: cover; object-position: 0 0;
+    opacity: 0; animation: arrive 2.2s cubic-bezier(.2,.7,.2,1) .1s forwards; }
+  /* editorial warm grade: the teal studio backdrop leans toward the umber room (a still colour layer, not animated) */
+  .hph::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: #8a5a34; mix-blend-mode: color; opacity: .1; }
+  @keyframes arrive { to { opacity: 1; transform: none; } }
+  /* short laptop windows: lift the crop a little and trim the name so "Lewis" stays under her chin (audit text-on-face 1280x720) */
+  @media (pointer: fine) and (max-height: 800px) { .hph img { object-position: 0 26%; } .cover h1 { font-size: clamp(80px, min(12.4vw, 19vh), 230px); } }
+  /* one warm lamp that breathes across the backdrop and her */
+  /* r6: the lamp lights the backdrop BEHIND her (under the photo), never warms her face */
+  .lamp { position: absolute; z-index: 0; inset: -20%; pointer-events: none; opacity: 0; mix-blend-mode: normal;
+    background: radial-gradient(30% 34% at 44% 30%, rgba(255,190,120,.2), rgba(255,190,120,0) 70%); animation: lampIn 3s ease .8s forwards, lamp 8s ease-in-out 3.8s infinite alternate; }
+  @keyframes lampIn { to { opacity: 1; } }
+  @keyframes lamp { from { transform: translate3d(0, 0, 0); opacity: 1; } to { transform: translate3d(-5%, 3%, 0); opacity: .55; } }
+  .cover { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: clamp(26px, 4vh, 48px); }
+  .cover .kick { margin-bottom: 10px; opacity: 0; animation: up 1s ease .7s forwards; }
+  .cover h1 { font-size: clamp(80px, min(12.4vw, 21vh), 230px); line-height: .82; letter-spacing: -.025em; white-space: nowrap;
+    text-shadow: 0 2px 30px rgba(20,13,9,.55); opacity: 0; transform: translateY(18px); animation: up 1.2s cubic-bezier(.2,.8,.2,1) .2s forwards; }
+  .cover h1 em { font-style: italic; color: var(--amber); }
+  .cover .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(242,228,207,.28);
+    opacity: 0; animation: up 1s ease 1s forwards; }
+  .cover .row p { margin: 0; font: 500 14px/1.4 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--cream); }
+  .play { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; font: 600 12px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; min-height: 52px; }
+  .play span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--amber); transition: background .35s; }
+  .play span i { width: 0; height: 0; margin-left: 3px; border-left: 10px solid var(--amber); border-top: 6px solid transparent; border-bottom: 6px solid transparent; transition: border-color .35s; }
+  .play:hover span { background: var(--amber); } .play:hover span i { border-left-color: var(--esp); }
+  @keyframes up { to { opacity: 1; transform: none; } }
+
+  /* ---------- Featured: three posters ---------- */
+  .feat { padding: clamp(80px, 8vw, 120px) var(--gutter); overflow: hidden; background: var(--esp); }
+  .feat .plate { position: absolute; inset: -10% 0; width: 100%; height: 120%; object-fit: cover; opacity: .45; transform: scaleX(-1); }
+  .feat .plate-w { position: absolute; inset: 0; will-change: transform; }
+  .feat::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(var(--esp), rgba(20,13,9,.2) 30%, rgba(20,13,9,.2) 70%, var(--esp)); }
+  .feat > :not(.plate-w) { position: relative; z-index: 2; }
+  .posters { display: flex; justify-content: space-between; gap: clamp(20px, 3vw, 48px); max-width: 1280px; margin: 48px auto 0; }
+  .poster { flex: 0 1 340px; text-decoration: none; }
+  .poster .bed { position: relative; aspect-ratio: 2 / 3; overflow: hidden; background: #000; box-shadow: 0 30px 60px -24px rgba(0,0,0,.8); }
+  .poster .bed img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .poster .blur { object-fit: cover; filter: blur(18px) brightness(.6); transform: scale(1.2); }
+  .poster .full { object-fit: contain; transition: transform 1s cubic-bezier(.2,.8,.2,1); }
+  .poster:hover .full { transform: scale(1.03); }
+  .poster h3 { margin-top: 18px; font-size: 28px; line-height: 1.1; }
+  .poster p { margin: 6px 0 0; font: 500 12px/1.4 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+
+  /* ---------- Reel ---------- */
+  .reel { background: var(--umber); padding: clamp(90px, 9vw, 130px) var(--gutter); overflow: hidden; }
+  .reel::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(40% 60% at 62% 50%, rgba(216,156,92,.16), rgba(216,156,92,0) 70%), linear-gradient(var(--esp), rgba(42,28,19,0) 180px, rgba(42,28,19,0) calc(100% - 180px), var(--esp)); }
+  .reel-in { position: relative; display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: clamp(40px, 7vw, 120px); max-width: 1180px; margin: 0 auto; }
+  .reel-copy h2 { font-size: clamp(70px, 8vw, 130px); font-style: italic; }
+  .reel-copy .len { margin: 18px 0 0; font: 600 12px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--amber); }
+  .player { width: min(380px, 80vw, calc((var(--screen, 100svh) - 170px) * 9 / 16)); }
+  .player-frame { position: relative; aspect-ratio: 9 / 16; background: #000; overflow: hidden; outline: 1px solid rgba(216,156,92,.5); outline-offset: 12px; box-shadow: 0 40px 90px -20px rgba(0,0,0,.8); }
+  .player-frame video, .player-start img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .player-start { position: absolute; inset: 0; padding: 0; border: 0; cursor: pointer; background: none; }
+  .player-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+    padding: 16px 26px; border: 1.5px solid var(--amber); background: rgba(20,13,9,.55); color: var(--cream); font: 600 12px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; }
+  .player-btn i { width: 0; height: 0; border-left: 9px solid var(--amber); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .player-now { display: none; }
+  .vc { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 30px 14px 12px;
+    background: linear-gradient(transparent, rgba(0,0,0,.55)); color: #fff; font: 500 13px/1 var(--sans); }
+  .vc button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; min-height: 40px; min-width: 40px; padding: 0 4px; }
+  .vc-pp i { display: inline-block; width: 12px; height: 14px; border-left: 4px solid #fff; border-right: 4px solid #fff; }
+  .paused .vc-pp i { border-right: 0; border-left: 12px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; height: 0; width: 0; }
+  .vc-bar { flex: 1; height: 24px; position: relative; cursor: pointer; }
+  .vc-bar::before, .vc-fill { content: ''; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: rgba(255,255,255,.35); }
+  .vc-fill { background: #fff; transform-origin: left; transform: scaleX(0); }
+
+  /* ---------- Portraits: a contact sheet, numbered ---------- */
+  .portraits { background: var(--esp); padding: clamp(90px, 10vw, 140px) var(--gutter); }
+  .sheet4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 30px); max-width: 1280px; margin: 52px auto 0; }
+  .sheet4 figure { margin: 0; }
+  .sheet4 a { display: block; aspect-ratio: 4 / 5; overflow: hidden; }
+  .sheet4 img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .sheet4 a:hover img { transform: scale(1.03); }
+  .sheet4 figcaption { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(242,228,207,.2); font: italic 400 18px/1 var(--serif); color: var(--amber); }
+
+  /* ---------- About: photo + a big serif lede on cream ---------- */
+  .about { background: var(--cream); color: #1d140e; padding: clamp(90px, 10vw, 150px) var(--gutter); }
+  .about .kick { color: #7a6450; } .about .kick::after { background: rgba(29,20,14,.25); } .about .kick i { color: #a8642b; }
+  .about-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); align-items: center; max-width: 1180px; margin: 0 auto; }
+  .about-in img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 12%; box-shadow: 0 40px 70px -30px rgba(60,40,20,.55); }
+  .about p.lede { margin: 26px 0 0; font: 400 clamp(24px, 2.3vw, 32px)/1.4 var(--serif); }
+  .about p.lede::first-letter { float: left; font-size: 3.4em; line-height: .82; padding: 6px 12px 0 0; color: #a8642b; }
+
+  /* ---------- Stills: three balanced columns (assets/mas.js) ---------- */
+  .stills { background: var(--umber); padding: clamp(90px, 10vw, 140px) var(--gutter); }
+  .stills::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 220px; pointer-events: none; background: linear-gradient(rgba(242,228,207,.08), rgba(42,28,19,0)); }
+  .mas { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: clamp(14px, 1.8vw, 26px); max-width: 1280px; margin: 52px auto 0; position: relative; }
+  .mcol { display: flex; flex-direction: column; gap: clamp(14px, 1.8vw, 26px); min-width: 0; }
+  .mas a { position: relative; display: block; overflow: hidden; aspect-ratio: var(--ar); flex: 1 0 auto; margin-bottom: clamp(14px, 1.8vw, 26px); background: var(--umber2); }
+  .mcol a { margin-bottom: 0; }
+  .mas a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .mas a:hover img { transform: scale(1.025); }
+
+  /* ---------- Credits: sticky title left, list right ---------- */
+  .credits { background: var(--esp); padding: clamp(90px, 10vw, 140px) var(--gutter); }
+  .cr { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(36px, 6vw, 100px); max-width: 1280px; margin: 0 auto; align-items: start; }
+  .cr-side { position: sticky; top: calc(var(--navh) + 40px); }
+  .stats { margin: 30px 0 0; padding: 0; list-style: none; }
+  .stats li { display: flex; gap: 14px; padding: 10px 0; border-top: 1px solid rgba(242,228,207,.14); font-size: 16px; }
+  .stats li:last-child { border-bottom: 1px solid rgba(242,228,207,.14); }
+  .stats b { width: 74px; flex: none; font-weight: 600; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); padding-top: 4px; }
+  .cr-side .btn { margin-top: 32px; }
+  .cr h3 { font: 600 12px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--amber); margin: 0 0 8px; }
+  .cr h3 + .cl { margin-bottom: 56px; }
+  .cl { list-style: none; margin: 0; padding: 0; }
+  .cl li { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr) minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(242,228,207,.1); align-items: baseline; }
+  .cl b { font: 400 21px/1.25 var(--serif); }
+  .cl span { font-size: 15px; color: var(--mute); }
+  .cl .lt b::after { content: ' · Lifetime'; font: italic 400 16px var(--serif); color: var(--amber); }
+
+  /* ---------- Socials: cards with her pictures ---------- */
+  .socials { padding: clamp(90px, 10vw, 140px) var(--gutter); overflow: hidden; background: var(--umber); }
+  .socials .plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+  .socials::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(var(--esp), rgba(20,13,9,.15) 30%, rgba(20,13,9,.15) 70%, var(--esp)); }
+  .socials > :not(.plate) { position: relative; z-index: 2; }
+  .socs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); max-width: 1280px; margin: 52px auto 0; }
+  .soc { display: block; text-decoration: none; background: rgba(20,13,9,.6); border: 1px solid rgba(216,156,92,.3); }
+  .soc img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .soc .pic { overflow: hidden; }
+  .soc:hover img { transform: scale(1.03); }
+  .soc .t { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; }
+  .soc b { font: 400 24px/1.1 var(--serif); display: block; }
+  .soc small { font: 500 12px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+  .soc .go { flex: none; font: 600 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; padding: 12px 14px; border: 1.5px solid var(--amber); transition: background .35s, color .35s; }
+  .soc:hover .go { background: var(--amber); color: var(--esp); }
+
+  /* ---------- Contact ---------- */
+  footer { position: relative; height: max(var(--screen, 100svh), 680px); overflow: hidden; isolation: isolate; background: var(--esp); }
+  footer .bk-photo { position: absolute; z-index: 1; right: 0; top: 0; height: 100%; width: 52%; object-fit: cover; object-position: 50% 20%;
+    -webkit-mask: linear-gradient(to right, transparent 0, #000 36%); mask: linear-gradient(to right, transparent 0, #000 36%); }
+  footer::before { content: ''; position: absolute; z-index: 2; inset: 0; pointer-events: none; background: radial-gradient(45% 60% at 28% 42%, rgba(216,156,92,.1), rgba(216,156,92,0) 70%); }
+  footer .bk-bed { display: none; }
+  .bk { position: absolute; z-index: 4; left: var(--gutter); top: 46%; transform: translateY(-50%); max-width: 500px; }
+  .rep { margin: 28px 0 0; padding: 0; list-style: none; }
+  .rep li { display: flex; gap: 18px; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(242,228,207,.14); font-size: 17px; }
+  .rep li > span:first-child { width: 86px; flex: none; font: 600 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+  .rep a { text-decoration: none; border-bottom: 1px solid var(--amber); min-height: 40px; display: inline-flex; align-items: center; }
+  .bk .btn { margin-top: 30px; }
+  .foot { position: absolute; z-index: 5; left: var(--gutter); right: var(--gutter); bottom: calc(22px + env(safe-area-inset-bottom)); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .icons { display: flex; gap: 8px; }
+  .icons a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--cream); border: 1px solid rgba(242,228,207,.3); border-radius: 50%; }
+  .icons a:hover { color: var(--amber); border-color: var(--amber); }
+  .icons svg { width: 19px; height: 19px; }
+  .colophon { margin: 0; font-size: 12px; line-height: 1.6; color: rgba(242,228,207,.66); text-align: right; }
+  .colophon .pc { display: block; }
+  .built-by { display: inline-block; padding-left: 10px; margin-left: 8px; border-left: 1px solid rgba(242,228,207,.3); }
+  .built-by a { color: inherit; text-underline-offset: 3px; }
+  .bk-stack, .bk-pbox { display: contents; }
+
+  [data-in] { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  [data-in].in { opacity: 1; transform: none; }
+  .lb { position: fixed; inset: 0; z-index: 10000; background: rgba(20,13,9,.96); display: grid; place-items: center; }
+  .lb[hidden] { display: none; }
+  .lb img { max-width: 92vw; max-height: 88vh; object-fit: contain; }
+  .lb button { position: absolute; background: none; border: 0; color: var(--cream); font-size: 44px; cursor: pointer; padding: 12px 18px; }
+  .lb-x { top: 10px; right: 10px; } .lb-p { left: 6px; top: 50%; transform: translateY(-50%); } .lb-n { right: 6px; top: 50%; transform: translateY(-50%); }
+
+  @media (max-width: 1180px) { .nav ol { gap: 14px; } .nav ol a { letter-spacing: .14em; } .cl li { grid-template-columns: 1fr; gap: 0; } }
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    :root { --navh: 60px; }
+    .nav ol { display: none; }
+    .nav .nm { font-size: 22px; }
+    .nav .m-reel { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--amber); font: 600 11px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; }
+    .menu-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--cream); font: 600 11px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; cursor: pointer; }
+    .nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; } .menu-btn { justify-self: end; }
+    .nav.open { background: var(--esp); }
+    /* phone cover: her photo in its own box under the bar (chin above the name), the name block below on the umber */
+    .hero { min-height: 520px; display: flex; flex-direction: column; --chin: .60; }
+    /* r6: the photo runs up under the bar (no strip of backdrop between bar and photo), so she sits higher; the bar gets a soft dark fade instead */
+    .hph { position: relative; inset: auto; width: auto; flex: 1; min-height: 0; display: flex; justify-content: center; container-type: size; margin-top: 0; -webkit-mask: none; mask: none; }
+    .nav:not(.solid):not(.open) { background: linear-gradient(rgba(20,13,9,.72), rgba(20,13,9,.38) 70%, rgba(20,13,9,0)); }
+    .nav:not(.solid):not(.open)::after { opacity: 0; }
+    .hph img { flex: none; width: auto; max-width: 112vw; object-position: 46% 0; height: min(calc((100cqh - 6px) / var(--chin)), calc(100cqh + 200px)); aspect-ratio: 1024 / 951;
+      -webkit-mask: linear-gradient(to bottom, #000 78%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); -webkit-mask-composite: source-in;
+      mask: linear-gradient(to bottom, #000 78%, transparent), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
+    .hph::after { display: none; }
+    .cover { position: relative; left: auto; right: auto; bottom: auto; padding: 0 var(--gutter) calc(24px + env(safe-area-inset-bottom) * .5); }
+    .cover h1 { font-size: clamp(56px, 19vw, 96px); white-space: normal; line-height: .86; }
+    html.short .cover h1 { font-size: min(14vw, 60px); } html.short .cover h1 br { display: none; }
+    .cover .row { margin-top: 14px; padding-top: 12px; }
+    .cover .row p { font-size: 11px; letter-spacing: .22em; }
+    .cover .row p { white-space: nowrap; } @media (max-width: 360px) { .cover .row p { letter-spacing: .13em; } }
+    .cover .kick, .cover .row p { text-shadow: 0 1px 2px rgba(20,13,9,.9), 0 0 18px rgba(20,13,9,.8); }
+    .cover::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: -40px; bottom: 0; pointer-events: none; background: linear-gradient(rgba(20,13,9,0), rgba(20,13,9,.6) 45%, rgba(20,13,9,.85)); }
+    .play { gap: 10px; font-size: 11px; } .play span { width: 46px; height: 46px; } .play b { display: none; }
+    .posters { gap: 10px; margin-top: 34px; } .poster h3 { font-size: 17px; margin-top: 10px; } .poster p { font-size: 10px; letter-spacing: .14em; }
+    .reel-in { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 34px; }
+    .player { width: min(340px, 78vw); }
+    .sheet4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 34px; }
+    .about-in { grid-template-columns: 1fr; gap: 30px; } .about-in img { width: 80%; margin: 0 auto; }
+    .mas { --cols: 2; column-gap: 10px; margin-top: 34px; } .mcol { gap: 10px; }
+    .cr { grid-template-columns: 1fr; gap: 30px; } .cr-side { position: static; } .cr-side .btn { width: 100%; }
+    .cl li { display: block; } .cl li span { display: inline; } .cl li span + span::before { content: ' · '; } .cl b { display: block; font-size: 19px; } .cl span { font-size: 14px; }
+    .socs { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 34px; } .soc:first-child { grid-column: 1 / -1; } .soc:first-child img { aspect-ratio: 16 / 11; }
+    .soc .t { flex-direction: column; align-items: flex-start; padding: 14px; } .soc b { font-size: 20px; } .soc small { font-size: 10px; }
+    .sec-head .no { font-size: 56px; }
+    footer { height: max(var(--screen, 100svh), var(--lvh, 100lvh), 600px); display: grid; grid-template-rows: var(--hud) minmax(0, 1fr) auto; --chin: .50; --hud: max(112px, 13%); }
+    .bk-pbox { display: flex; justify-content: center; grid-row: 2; position: relative; z-index: 1; min-height: 0; container-type: size; }
+    footer .bk-photo { position: static; flex: none; width: auto; max-width: 90vw; height: min(calc((100cqh - 14px) / var(--chin)), calc(100cqh + 360px)); object-fit: cover; object-position: 50% 0;
+      -webkit-mask: linear-gradient(to bottom, transparent 0, #000 10%, #000 70%, transparent 100%), linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%);
+      -webkit-mask-composite: source-in; mask: linear-gradient(to bottom, transparent 0, #000 10%, #000 70%, transparent 100%), linear-gradient(to right, transparent 0, #000 24%, #000 76%, transparent 100%); mask-composite: intersect; }
+    .bk-stack { display: flex; flex-direction: column; gap: 22px; grid-row: 3; position: relative; z-index: 7; margin: 0 var(--gutter) calc(84px + env(safe-area-inset-bottom)); }
+    /* r6: words over the photo read at a glance: a dark pool rises behind the whole copy block (starts under her chin), halo on every line */
+    .bk-stack::before { content: ''; position: absolute; z-index: -1; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); top: -70px; bottom: calc(-130px - env(safe-area-inset-bottom)); pointer-events: none;
+      background: linear-gradient(rgba(20,13,9,0), rgba(20,13,9,.62) 70px, rgba(20,13,9,.84) 150px, rgba(20,13,9,.92)); }
+    .bk, .bk .caps, .bk .kick, .rep li, .bk h2 { text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 0 18px rgba(0,0,0,.6); }
+    .bk .kick { color: var(--cream); } .bk .kick::after { opacity: .5; }
+    .rep li > span:first-child { color: #e2d2bc; }
+    .bk, .foot, .colophon { position: static; transform: none; max-width: none; }
+    .bk h2 { font-size: min(48px, 13vw); }
+    .bk .kick { margin-bottom: 8px; }
+    .rep { margin-top: 12px; } .rep li { font-size: 16px; padding: 0; } .rep li > span:first-child { width: 70px; }
+    .bk .btn { margin-top: 18px; width: 100%; }
+    .foot { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .colophon { text-align: left; font-size: 11.5px; line-height: 1.5; }
+    .built-by { display: block; border: 0; padding: 0; margin: 2px 0 0; }
+    html.short .bk .rep li:nth-child(3) { display: none; }
+  }
+  @media (max-width: 360px) { .cover .row p { letter-spacing: .16em; font-size: 10.5px; } .bk-stack { gap: 16px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hph img, .cover .kick, .cover h1, .cover .row { animation: none; opacity: 1; transform: none; }
+    .lamp { animation: none; opacity: 1; }
+    [data-in] { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+<script>
+  // Phones: pin the hero to the screen height in px (in-app browsers resize svh as the toolbar hides); html.short decided once from it.
+  // Read in the head and once more in the first animation frame (painted with it), then ONLY on a width change (rotation): never after
+  // the page has painted, or the hero photo visibly rescales when the toolbar settles a moment after load (Alana r6, audit [late-repin]).
+  (() => { if (!matchMedia('(pointer: coarse)').matches) { if (innerHeight < 700) document.documentElement.classList.add('short'); return; }
+    const r = document.documentElement; let w = 0;
+    const full = () => { const a = screen.width || 0, b = screen.height || 0; return innerWidth > innerHeight ? Math.min(a, b) : Math.max(a, b); };
+    const lvh = () => { const i = document.createElement('i'); i.style.cssText = 'position:absolute;visibility:hidden;width:0;height:100lvh'; r.append(i); const v = i.offsetHeight; i.remove(); return v; };
+    const pin = () => { w = innerWidth; r.style.setProperty('--screen', innerHeight + 'px'); r.classList.toggle('short', innerHeight < 700);
+      r.style.setProperty('--lvh', Math.max(innerHeight, lvh(), full()) + 'px'); };
+    pin(); requestAnimationFrame(pin); addEventListener('resize', () => { if (innerWidth !== w) pin(); }); })();
+</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Site">
+  <a class="nm" href="#top">Alana Lewis</a>
+  <ol>
+    <li><a class="reel-link" href="#reel">Reel</a></li>
+    <li><a href="#portraits">Portraits</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#stills">Stills</a></li>
+    <li><a href="#credits">Credits</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+  <a class="m-reel" href="#reel">Reel</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="sheet">Index</button>
+</nav>
+<div class="sheet" id="sheet" aria-label="Menu">
+  <a href="#reel">Reel</a><a href="#portraits">Portraits</a><a href="#about">About</a><a href="#stills">Stills</a><a href="#credits">Credits</a><a href="#socials">Socials</a><a href="#contact">Contact</a>
+</div>
+
+<header class="hero" id="top">
+  <img class="bed" src="assets/bg/editorial.webp" srcset="assets/bg/editorial-800.webp 800w, assets/bg/editorial.webp 1344w" sizes="100vw" alt="">
+  <div class="bed-dark" aria-hidden="true"></div>
+  <div class="hph"><img src="assets/photos/teal-smile.webp" srcset="assets/photos/teal-smile-800.webp 800w, assets/photos/teal-smile.webp 1024w" sizes="(max-width: 900px) 112vw, 62vw"
+    alt="Alana Lewis smiling, her head tilted, in a white top" fetchpriority="high" data-face="0.24,0.13,0.70,0.57"></div>
+  <div class="lamp" aria-hidden="true"></div>
+  <div class="cover">
+    <p class="kick"><i>The actor</i> Vancouver</p>
+    <h1>Alana <em>Lewis</em></h1>
+    <div class="row">
+      <p>Film · Television · Commercial</p>
+      <a class="play" href="#reel"><span><i></i></span><b>Watch the reel</b></a>
+    </div>
+  </div>
+</header>
+
+<section class="feat" id="featured" aria-labelledby="ft-h">
+  <div class="plate-w" data-speed=".05" aria-hidden="true"><img class="plate" src="assets/bg/editorial-800.webp" alt="" loading="lazy"></div>
+  <div class="sec-head"><div><p class="kick"><i>On screen</i> Featured</p><h2 id="ft-h">Featured work</h2></div><span class="no" aria-hidden="true">i</span></div>
+  <div class="posters">
+    <a class="poster" href="https://www.imdb.com/name/nm14495930/" target="_blank" rel="noopener" data-in>
+      <div class="bed"><img class="blur" src="assets/posters/love-at-50-400.webp" alt="" loading="lazy"><img class="full" src="assets/posters/love-at-50.webp" srcset="assets/posters/love-at-50-400.webp 400w, assets/posters/love-at-50.webp 900w" sizes="(max-width: 900px) 30vw, 340px" alt="Love at 50: From Janitor to Billionaire's Wife poster" loading="lazy"></div>
+      <h3>Love at 50</h3><p>Lead · 2025</p>
+    </a>
+    <a class="poster" href="https://www.imdb.com/name/nm14495930/" target="_blank" rel="noopener" data-in>
+      <div class="bed"><img class="blur" src="assets/posters/footlights-400.webp" alt="" loading="lazy"><img class="full" src="assets/posters/footlights.webp" srcset="assets/posters/footlights-400.webp 400w, assets/posters/footlights.webp 900w" sizes="(max-width: 900px) 30vw, 340px" alt="Footlights poster" loading="lazy"></div>
+      <h3>Footlights</h3><p>Feature · HJA Films · 2022</p>
+    </a>
+    <a class="poster" href="https://www.imdb.com/name/nm14495930/" target="_blank" rel="noopener" data-in>
+      <div class="bed"><img class="blur" src="assets/posters/eden-400.webp" alt="" loading="lazy"><img class="full" src="assets/posters/eden.webp" srcset="assets/posters/eden-400.webp 400w, assets/posters/eden.webp 900w" sizes="(max-width: 900px) 30vw, 340px" alt="A Return to Eden poster" loading="lazy"></div>
+      <h3>A Return to Eden</h3><p>Short film · 2025</p>
+    </a>
+  </div>
+</section>
+
+<section class="reel" id="reel" aria-labelledby="reel-h">
+  <div class="reel-in">
+    <div class="reel-copy" data-in>
+      <p class="kick"><i>Watch</i> Demo reel · 2026</p>
+      <h2 id="reel-h">Reel</h2>
+      <p class="len">2 min 48</p>
+    </div>
+    <div class="player" data-in>
+      <div class="player-frame"></div>
+      <p class="player-now"></p>
+      <button hidden data-play="assets/video/reel.mp4" data-poster="assets/video/reel-104.webp" data-title="Demo reel · 2:48"></button>
+    </div>
+  </div>
+</section>
+
+<section class="portraits" id="portraits" aria-labelledby="ph-h">
+  <div class="sec-head"><div><p class="kick"><i>Studio</i> Headshots</p><h2 id="ph-h">Portraits</h2></div><span class="no" aria-hidden="true">ii</span></div>
+  <div class="sheet4">
+    <figure data-in><a href="assets/photos/black-v.webp" data-lb><img src="assets/photos/black-v-800.webp" srcset="assets/photos/black-v-400.webp 400w, assets/photos/black-v-800.webp 800w, assets/photos/black-v.webp 1024w" sizes="(max-width: 900px) 50vw, 24vw" alt="Alana Lewis headshot, black v-neck" loading="lazy" style="object-position: 50% 22%"></a><figcaption>01</figcaption></figure>
+    <figure data-in><a href="assets/photos/white-tee.webp" data-lb><img src="assets/photos/white-tee-800.webp" srcset="assets/photos/white-tee-400.webp 400w, assets/photos/white-tee-800.webp 800w, assets/photos/white-tee.webp 1024w" sizes="(max-width: 900px) 50vw, 24vw" alt="Alana Lewis headshot, white top" loading="lazy" style="object-position: 50% 18%"></a><figcaption>02</figcaption></figure>
+    <figure data-in><a href="assets/photos/grey-black.webp" data-lb><img src="assets/photos/grey-black-800.webp" srcset="assets/photos/grey-black-400.webp 400w, assets/photos/grey-black-800.webp 800w, assets/photos/grey-black.webp 1440w" sizes="(max-width: 900px) 50vw, 24vw" alt="Alana Lewis headshot, smiling, grey backdrop" loading="lazy" style="object-position: 50% 25%"></a><figcaption>03</figcaption></figure>
+    <figure data-in><a href="assets/photos/blue-tank.webp" data-lb><img src="assets/photos/blue-tank-800.webp" srcset="assets/photos/blue-tank-400.webp 400w, assets/photos/blue-tank-800.webp 800w, assets/photos/blue-tank.webp 1024w" sizes="(max-width: 900px) 50vw, 24vw" alt="Alana Lewis headshot against a blue wall" loading="lazy" style="object-position: 50% 18%"></a><figcaption>04</figcaption></figure>
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="ab-h">
+  <div class="about-in">
+    <img src="assets/photos/capri-red-800.webp" srcset="assets/photos/capri-red-400.webp 400w, assets/photos/capri-red-800.webp 800w, assets/photos/capri-red.webp 1440w" sizes="(max-width: 900px) 80vw, 40vw" alt="Alana Lewis in a red dress on a balcony above the sea at golden hour" loading="lazy" data-in>
+    <div data-in>
+      <p class="kick"><i>About</i> Vancouver, British Columbia</p>
+      <h2 id="ab-h">About</h2>
+      <p class="lede">Alana Lewis is a Vancouver actor working across film, television and commercials. Her recent work includes two Lifetime films, <i>The Girl at the Inn</i> and <i>Framing Serena</i>, and the lead in <i>Love at 50</i>. She trained at VADA Studios, Haven Acting Studios and East Van Coaching.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stills" id="stills" aria-labelledby="st-h">
+  <div class="sec-head"><div><p class="kick"><i>On set</i> Behind the scenes</p><h2 id="st-h">Stills</h2></div><span class="no" aria-hidden="true">iii</span></div>
+  <div class="mas" data-mas>
+    <a href="assets/photos/kitchen.webp" style="--ar: 1440/1354" data-lb data-in><img src="assets/photos/kitchen-800.webp" srcset="assets/photos/kitchen-400.webp 400w, assets/photos/kitchen-800.webp 800w, assets/photos/kitchen.webp 1440w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis in a floral top reading a newspaper at breakfast, on set" loading="lazy" style="object-position: 60% 40%"></a>
+    <a href="assets/photos/yellow.webp" style="--ar: 1440/2248" data-lb data-in><img src="assets/photos/yellow-800.webp" srcset="assets/photos/yellow-400.webp 400w, assets/photos/yellow-800.webp 800w, assets/photos/yellow.webp 1440w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis in a lime dress, walking through a doorway, on set" loading="lazy" style="object-position: 50% 15%"></a>
+    <a href="assets/photos/wine.webp" style="--ar: 1157/1455" data-lb data-in><img src="assets/photos/wine-800.webp" srcset="assets/photos/wine-400.webp 400w, assets/photos/wine-800.webp 800w, assets/photos/wine.webp 1157w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis holding a glass of red wine, on set" loading="lazy" style="object-position: 55% 30%"></a>
+    <a href="assets/photos/red-couch.webp" style="--ar: 1440/1579" data-lb data-in><img src="assets/photos/red-couch-800.webp" srcset="assets/photos/red-couch-400.webp 400w, assets/photos/red-couch-800.webp 800w, assets/photos/red-couch.webp 1440w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis in a cream cardigan and pearls on a red velvet sofa, behind the scenes" loading="lazy" style="object-position: 45% 30%"></a>
+    <a href="assets/photos/uniform.webp" style="--ar: 1440/1920" data-lb data-in><img src="assets/photos/uniform-800.webp" srcset="assets/photos/uniform-400.webp 400w, assets/photos/uniform-800.webp 800w, assets/photos/uniform.webp 1440w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis in an officer's dress uniform, on set" loading="lazy" style="object-position: 50% 20%"></a>
+    <a href="assets/photos/bw-table.webp" style="--ar: 1179/809" data-lb data-in><img src="assets/photos/bw-table-800.webp" srcset="assets/photos/bw-table-400.webp 400w, assets/photos/bw-table-800.webp 800w, assets/photos/bw-table.webp 1179w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis at a table by a window, black and white" loading="lazy" style="object-position: 40% 0%"></a>
+    <a href="assets/photos/tweed-desk.webp" style="--ar: 1179/1482" data-lb data-in><img src="assets/photos/tweed-desk-800.webp" srcset="assets/photos/tweed-desk-400.webp 400w, assets/photos/tweed-desk-800.webp 800w, assets/photos/tweed-desk.webp 1179w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis in tweed and pearls at a desk, on set" loading="lazy" style="object-position: 45% 25%"></a>
+    <a href="assets/photos/maid.webp" style="--ar: 1440/1920" data-lb data-in><img src="assets/photos/maid-800.webp" srcset="assets/photos/maid-400.webp 400w, assets/photos/maid-800.webp 800w, assets/photos/maid.webp 1440w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis in a maid's uniform beside a man in a suit, on set" loading="lazy" style="object-position: 35% 25%"></a>
+    <a href="assets/photos/courtroom.webp" style="--ar: 1179/2101" data-lb data-in><img src="assets/photos/courtroom-800.webp" srcset="assets/photos/courtroom-400.webp 400w, assets/photos/courtroom-800.webp 800w, assets/photos/courtroom.webp 1179w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis seated in a courtroom gallery, on set" loading="lazy" style="object-position: 70% 30%"></a>
+    <a href="assets/photos/ballgown.webp" style="--ar: 1440/1800" data-lb data-in><img src="assets/photos/ballgown-800.webp" srcset="assets/photos/ballgown-400.webp 400w, assets/photos/ballgown-800.webp 800w, assets/photos/ballgown.webp 1440w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis in a silver ball gown, on set" loading="lazy" style="object-position: 50% 15%"></a>
+    <a href="assets/photos/hall-black.webp" style="--ar: 640/1136" data-lb data-in><img src="assets/photos/hall-black-400.webp" srcset="assets/photos/hall-black-400.webp 400w, assets/photos/hall-black.webp 640w" sizes="(max-width: 900px) 50vw, 33vw" alt="Alana Lewis in a black dress, behind the scenes" loading="lazy" style="object-position: 50% 15%"></a>
+  </div>
+</section>
+
+<section class="credits" id="credits" aria-labelledby="cr-h">
+  <div class="cr">
+    <div class="cr-side">
+      <p class="kick"><i>Credits</i> Film · television · training</p>
+      <h2 id="cr-h">Credits</h2>
+      <ul class="stats"><li><b>Height</b>5′8″</li><li><b>Hair</b>Brown</li><li><b>Eyes</b>Green</li><li><b>Agent</b>Katelyn Spencer, Trisko Talent</li></ul>
+      <a class="btn" href="assets/docs/Alana-Lewis-Resume.pdf" download>Download resume (PDF)</a>
+    </div>
+    <div>
+      <h3>Film &amp; television</h3>
+      <ul class="cl">
+        <li class="lt"><b>The Girl at the Inn</b><span>Large Principal</span><span>Panta Mosleh</span></li>
+        <li class="lt"><b>Framing Serena</b><span>Supporting</span><span>Soran Mardookhi</span></li>
+        <li><b>Dangerous Vows</b><span>Supporting</span><span>Aurum Media</span></li>
+        <li><b>Slumdog Gridiron God</b><span>Supporting</span><span>DramaBox</span></li>
+        <li><b>Mr. &amp; Mrs. Adams</b><span>Supporting</span><span>MiniShort</span></li>
+        <li><b>Air Force Queen</b><span>Supporting Lead</span><span>Roxy Shah / Vixtar Studio</span></li>
+        <li><b>TSOT</b><span>Supporting</span><span>Budou Film</span></li>
+        <li><b>Her Last Tear</b><span>Principal</span><span>Enyi Zhu</span></li>
+        <li><b>Angel Demon</b><span>Supporting</span><span>Eric Zhang / Sparkland Pictures</span></li>
+        <li><b>Ballerina’s Revenge</b><span>Principal</span><span>Budou Film</span></li>
+        <li><b>Undress a Billionaire</b><span>Principal</span><span>Panta Mosleh</span></li>
+        <li><b>My Wife Turned out To Be A Man</b><span>Supporting</span><span>Sparkland Pictures</span></li>
+        <li><b>Frog Billionare</b><span>Supporting</span><span>Budou Film</span></li>
+        <li><b>Footlights</b><span>Supporting</span><span>HJA Films</span></li>
+        <li><b>Love at 50</b><span>Lead</span><span>Liang Snyder</span></li>
+        <li><b>Three Good Brothers</b><span>Supporting</span><span>Dom Cutrupi</span></li>
+        <li><b>My Heart Dies From Home</b><span>Supporting</span><span>Shu Zhu</span></li>
+        <li><b>One Night Stand</b><span>Supporting</span><span>Eric Zhang</span></li>
+        <li><b>Breaking Chains for A New Life</b><span>Supporting</span><span>Vivian P</span></li>
+        <li><b>Midlife Sparks</b><span>Supporting</span><span>Sivana Lazaro</span></li>
+        <li><b>Toy Boy is a Prince</b><span>Day Player</span><span>Shu Hz</span></li>
+        <li><b>Caught in the Act</b><span>Day Player</span><span>Budou Films</span></li>
+        <li><b>The Butler’s Revenge</b><span>Supporting</span><span>Jessica Kong</span></li>
+        <li><b>Finally See You</b><span>Supporting</span><span>Nick Westaway</span></li>
+      </ul>
+      <h3>Training</h3>
+      <ul class="cl">
+        <li><b>Casting Workshop</b><span>Tina Marie</span><span>East Van Coaching</span></li>
+        <li><b>Casting Workshop</b><span>Kris Woz</span><span>East Van Coaching</span></li>
+        <li><b>Scene Study</b><span>Jill Morrison</span><span>Haven Acting Studios</span></li>
+        <li><b>Advanced Audition Tech</b><span>Maia Michaels</span><span>VADA Studios</span></li>
+        <li><b>Scene Study Intensive</b><span>Chris Shields</span><span>VADA Studios</span></li>
+        <li><b>On Camera Audition</b><span>Maia Michaels</span><span>VADA Studios</span></li>
+        <li><b>Intro to Acting 2 Certificate</b><span>Isaac Keoughan</span><span>VADA Studios</span></li>
+        <li><b>Intro to Acting 1 Certificate</b><span>Isaac Keoughan</span><span>VADA Studios</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="socials" id="socials" aria-labelledby="so-h">
+  <img class="plate" src="assets/bg/editorial-800.webp" alt="" loading="lazy" aria-hidden="true">
+  <div class="sec-head"><div><p class="kick"><i>Follow</i> Socials</p><h2 id="so-h">Socials</h2></div><span class="no" aria-hidden="true">iv</span></div>
+  <div class="socs">
+    <a class="soc" href="https://www.instagram.com/alanamarielewis" target="_blank" rel="noopener" data-in><div class="pic"><img src="assets/photos/ischia.webp" srcset="assets/photos/ischia-400.webp 400w, assets/photos/ischia.webp 720w" sizes="(max-width: 900px) 100vw, 30vw" alt="Alana Lewis walking along a seafront at sunset, from her Instagram" loading="lazy" style="object-position: 50% 60%"></div>
+      <div class="t"><div><b>Instagram</b><small>@alanamarielewis</small></div><span class="go">Follow</span></div></a>
+    <a class="soc" href="https://www.imdb.com/name/nm14495930" target="_blank" rel="noopener" data-in><div class="pic"><img src="assets/photos/church-door-800.webp" srcset="assets/photos/church-door-400.webp 400w, assets/photos/church-door-800.webp 800w, assets/photos/church-door.webp 1440w" sizes="(max-width: 900px) 50vw, 30vw" alt="Alana Lewis by a carved church door" loading="lazy" style="object-position: 50% 60%"></div>
+      <div class="t"><div><b>IMDb</b><small>Credits</small></div><span class="go">View</span></div></a>
+    <a class="soc" href="https://triskotalent.com" target="_blank" rel="noopener" data-in><div class="pic"><img src="assets/photos/orange-door-800.webp" srcset="assets/photos/orange-door-400.webp 400w, assets/photos/orange-door-800.webp 800w, assets/photos/orange-door.webp 1072w" sizes="(max-width: 900px) 50vw, 30vw" alt="Alana Lewis by a green door on an orange wall" loading="lazy" style="object-position: 50% 40%"></div>
+      <div class="t"><div><b>Trisko Talent</b><small>Her agency</small></div><span class="go">Visit</span></div></a>
+  </div>
+</section>
+
+<footer id="contact" aria-labelledby="bk-h">
+  <img class="bk-bed" src="assets/photos/blazer-800.webp" alt="" loading="lazy">
+  <div class="bk-pbox"><img class="bk-photo" style="aspect-ratio: 1184 / 1264" src="assets/photos/blazer.webp" srcset="assets/photos/blazer-800.webp 800w, assets/photos/blazer.webp 1184w" sizes="(max-width: 900px) 100vw, 52vw" alt="Alana Lewis in a black blazer, arms folded" loading="lazy" data-face="0.28,0.08,0.68,0.47"></div>
+  <div class="bk-stack">
+  <div class="bk">
+    <p class="kick"><i>Bookings</i> Casting</p>
+    <h2 id="bk-h">Contact</h2>
+    <ul class="rep">
+      <li><span>Agent</span><span>Katelyn Spencer, Trisko Talent Management</span></li>
+      <li><span>Email</span><a data-mail="katelyn|triskotalent.com" href="https://triskotalent.com" rel="noopener" target="_blank">triskotalent.com</a></li>
+      <li><span>Phone</span><a data-tel="604-637-7009" href="https://triskotalent.com" rel="noopener" target="_blank">Agency line</a></li>
+    </ul>
+    <a class="btn" data-mail-btn="katelyn|triskotalent.com" href="https://triskotalent.com" rel="noopener" target="_blank">Email Katelyn</a>
+  </div>
+  <div class="foot">
+    <div class="icons">
+      <a href="https://www.instagram.com/alanamarielewis" rel="noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.imdb.com/name/nm14495930" rel="noopener" target="_blank" aria-label="IMDb"><svg viewBox="0 0 24 24"><rect x="1.5" y="6" width="21" height="12" rx="2.2" fill="currentColor"/><text x="12" y="15.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8" fill="#140d09">IMDb</text></svg></a>
+    </div>
+    <p class="colophon"><span class="pc">Headshots: Jason Benson · Stills &amp; behind the scenes: Oscar Leo</span>&copy; 2026 Alana Lewis <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Alana Lewis's official site</span></p>
+  </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-mail]').forEach(a => { const [u, d] = a.dataset.mail.split('|'); a.href = 'mailto:' + u + '@' + d; a.textContent = u + '@' + d; a.removeAttribute('target'); });
+  document.querySelectorAll('[data-mail-btn]').forEach(a => { const [u, d] = a.dataset.mailBtn.split('|'); a.href = 'mailto:' + u + '@' + d + '?subject=Alana%20Lewis'; a.removeAttribute('target'); });
+  document.querySelectorAll('[data-tel]').forEach(a => { a.href = 'tel:+1' + a.dataset.tel.replace(/\D/g, ''); a.textContent = a.dataset.tel; a.removeAttribute('target'); });
+  (() => { const nav = document.querySelector('.nav'), hero = document.querySelector('.hero'), btn = nav.querySelector('.menu-btn'), sheet = document.getElementById('sheet');
+    new IntersectionObserver(([e]) => nav.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
+    // the bar slides away once Contact reaches it, so it never covers her head there
+    const ft = document.getElementById('contact'); let tk = 0;
+    const away = () => { tk = 0; nav.classList.toggle('away', ft.getBoundingClientRect().top < nav.offsetHeight + 40 && !sheet.classList.contains('open')); };
+    addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(away); }, { passive: true }); away();
+    const set = o => { sheet.classList.toggle('open', o); nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Close' : 'Index'; document.documentElement.style.overflow = o ? 'hidden' : ''; };
+    btn.addEventListener('click', () => set(!sheet.classList.contains('open')));
+    sheet.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false))); })();
+</script>
+<script src="assets/mas.js" defer></script>
+<script src="assets/al.js" defer></script>
+<script src="assets/picker.js" defer></script>
+</body>
+</html>
