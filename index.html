@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <title>Alana Lewis — Actor, Vancouver</title>
-<meta name="description" content="Alana Lewis, actor in Vancouver: film, television and commercial. Vertical demo reel, stills, headshots and resume. Website concept, not her official site yet.">
+<meta name="description" content="Alana Lewis, actor in Vancouver: film, television and commercial. Vertical demo reel, stills, headshots and resume.">
 <meta name="hk-socials" content="footer: her ask, round 4 (Instagram + IMDb icons in the footer, no Socials section)">
 <!-- Afternoon (her pick; locked 2026-12-19, round 7). Cormorant Garamond + Jost; warm cream, near-black, ONE accent: muted pearl gold #a3855a.
      Hero: the blue-wall headshot as a big matted print on the sunlit cream wall (Gemini), name block beside it as one centred group.
@@ -13,13 +12,14 @@
      Phones: never put env(safe-area-inset-*) in a column that also sizes a photo (audit [inset-snap]). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/photos/blue-tank.webp" imagesrcset="assets/photos/blue-tank-800.webp 800w, assets/photos/blue-tank.webp 1024w" imagesizes="(max-width: 900px) 86vw, 46vw">
+<link rel="preload" as="image" data-edit="hero" href="assets/photos/blue-tank.webp" imagesrcset="assets/photos/blue-tank-800.webp 800w, assets/photos/blue-tank.webp 1024w" imagesizes="(max-width: 900px) 86vw, 46vw">
 <style>
   :root {
     --cream: #f6ecdd; --stone: #ecdec9; --ink: #1f1813; --soft: #5a4a3d; --gold: #a3855a; --night: #1c1612;
     --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Jost', system-ui, sans-serif; --gutter: clamp(22px, 5vw, 84px); --navh: 72px;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; } /* editor: an emptied detail hides its line */
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: var(--navh); }
   body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.65 var(--sans); overflow-x: hidden; }
   img { display: block; max-width: 100%; }
@@ -101,7 +101,7 @@
   .reel::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; pointer-events: none; background: linear-gradient(rgba(28,22,18,0), var(--night)); }
   .reel-in { position: relative; z-index: 1; display: grid; grid-template-columns: auto auto; justify-content: center; gap: clamp(40px, 6vw, 110px); align-items: center; max-width: 1180px; margin: 0 auto; }
   .reel .caps { color: #d5c2a6; }
-  .reel-copy h2 { font-size: clamp(54px, 6vw, 96px); line-height: 1; font-style: italic; }
+  .reel-copy h2 { max-width: 3.85em; font-size: clamp(54px, 6vw, 96px); line-height: 1; font-style: italic; }
   .reel-copy p.len { margin: 18px 0 0; font: 500 13px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
   .player { width: min(380px, 80vw, calc((var(--screen, 100svh) - 170px) * 9 / 16)); }
   .player-frame { position: relative; aspect-ratio: 9 / 16; background: #120e0b; overflow: hidden; box-shadow: 0 0 0 1px rgba(163,133,90,.55), 0 40px 90px -20px rgba(0,0,0,.7); }
@@ -177,7 +177,7 @@
   .rt td:first-child { font: 600 21px/1.25 var(--serif); width: 42%; }
   .rt td:nth-child(2) { width: 22%; color: var(--soft); }
   .rt td:last-child { color: var(--soft); padding-right: 0; }
-  .rt .lt td:first-child::after { content: 'Lifetime'; margin-left: 12px; font: 500 10px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+  .rt .lt td:first-child::after { content: attr(data-b); margin-left: 12px; font: 500 10px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
     border: 1px solid currentColor; padding: 4px 7px 3px; vertical-align: 4px; }
   .rs .dl { margin-top: 48px; }
 
@@ -302,6 +302,8 @@
     /* r7: the icons sit on the heading row, the agency name on one line: the copy is ~100px shorter, the photo gets the room */
     .icons { position: absolute; right: 0; top: 22px; } .icons a { color: #fbf5ea; border-color: rgba(251,245,234,.55); background: rgba(20,16,13,.35); }
     .rep .lg { display: none; }
+    /* four or more profile icons no longer fit beside the heading: they go under the button */
+    .icons:has(a:not([hidden]) ~ a:not([hidden]) ~ a:not([hidden]) ~ a:not([hidden])) { position: static; flex-wrap: wrap; margin-bottom: 12px; }
     .colophon { text-align: left; font-size: 11.5px; line-height: 1.5; }
     .built-by { display: block; border: 0; padding: 0; margin: 2px 0 0; }
     html.short .bk .rep li:nth-child(3) { display: none; }
@@ -351,7 +353,7 @@
 
 <header class="hero" id="top">
   <img class="wall" src="assets/bg/wall.webp" srcset="assets/bg/wall-tall.webp 756w, assets/bg/wall-1200.webp 1200w, assets/bg/wall.webp 1344w" sizes="(max-width: 900px) 100vw, 100vw" alt="">
-  <div class="pbox"><div class="print"><img src="assets/photos/blue-tank.webp" srcset="assets/photos/blue-tank-800.webp 800w, assets/photos/blue-tank.webp 1024w" sizes="(max-width: 900px) 86vw, 46vw"
+  <div class="pbox"><div class="print"><img data-edit="hero" src="assets/photos/blue-tank.webp" srcset="assets/photos/blue-tank-800.webp 800w, assets/photos/blue-tank.webp 1024w" sizes="(max-width: 900px) 86vw, 46vw"
     alt="Alana Lewis headshot against a blue wall" fetchpriority="high" data-face="0.28,0.01,0.86,0.46"></div></div>
   <div class="sun" aria-hidden="true"><img src="assets/bg/sun.webp" alt=""></div>
   <div class="veil" aria-hidden="true"></div>
@@ -359,7 +361,7 @@
   <div class="warm" aria-hidden="true"></div>
   <div class="who">
     <h1>Alana<br> Lewis</h1>
-    <p class="roles">Film<b>·</b>Television<b>·</b>Commercial</p>
+    <p class="roles" data-edit-detail="roles">Film<b>·</b>Television<b>·</b>Commercial</p>
     <a class="box" href="#reel"><i></i>Watch the Reel</a>
   </div>
 </header>
@@ -371,14 +373,14 @@
   </div>
   <div class="reel-in">
     <div class="reel-copy" data-in>
-      <p class="caps">2026</p>
-      <h2 id="reel-h">Vertical<br>Demo Reel</h2>
-      <p class="len">2 min 48</p>
+      <p class="caps" data-edit-text="reel.year">2026</p>
+      <h2 id="reel-h" data-edit-text="reel.title">Vertical Demo Reel</h2>
+      <p class="len" data-edit-dur="reel">2:48</p>
     </div>
     <div class="player" data-in>
       <div class="player-frame"></div>
       <p class="player-now"></p>
-      <button hidden data-play="assets/video/reel.mp4" data-poster="assets/video/reel-70.webp" data-title="Vertical Demo Reel · 2:48"></button>
+      <button hidden data-play data-edit="reel" data-edit-poster="reel" src="assets/video/reel.mp4" poster="assets/video/reel-70.webp" data-dur="168"></button>
     </div>
   </div>
 </section>
@@ -388,10 +390,10 @@
   <img loading="lazy" class="silk drape" src="assets/bg/silk-drape.webp" srcset="assets/bg/silk-drape-260.webp 260w, assets/bg/silk-drape.webp 472w" sizes="(max-width: 900px) 34vw, 24vw" alt="" aria-hidden="true" style="aspect-ratio: 472 / 1176" data-speed=".04">
   <header><p class="caps">Headshots</p><h2 id="ph-h">Portraits</h2></header>
   <div class="pg">
-    <a class="big" href="assets/photos/white-tee.webp" data-lb data-in><img src="assets/photos/white-tee-800.webp" srcset="assets/photos/white-tee-400.webp 400w, assets/photos/white-tee-800.webp 800w, assets/photos/white-tee.webp 1024w" sizes="(max-width: 900px) 100vw, 46vw" alt="Alana Lewis headshot, white top" loading="lazy" style="object-position: 50% 14%"></a>
-    <a href="assets/photos/black-v.webp" data-lb data-in><img src="assets/photos/black-v-800.webp" srcset="assets/photos/black-v-400.webp 400w, assets/photos/black-v-800.webp 800w, assets/photos/black-v.webp 1024w" sizes="(max-width: 900px) 50vw, 24vw" alt="Alana Lewis headshot, black v-neck" loading="lazy" style="object-position: 50% 22%"></a>
-    <a href="assets/photos/blazer.webp" data-lb data-in><img src="assets/photos/blazer-800.webp" srcset="assets/photos/blazer-400.webp 400w, assets/photos/blazer-800.webp 800w, assets/photos/blazer.webp 1184w" sizes="(max-width: 900px) 50vw, 24vw" alt="Alana Lewis headshot in a black blazer" loading="lazy" style="object-position: 50% 22%"></a>
-    <a class="wide" href="assets/photos/teal-smile.webp" data-lb data-in><img src="assets/photos/teal-smile-800.webp" srcset="assets/photos/teal-smile-400.webp 400w, assets/photos/teal-smile-800.webp 800w, assets/photos/teal-smile.webp 1024w" sizes="(max-width: 900px) 100vw, 48vw" alt="Alana Lewis headshot, smiling, teal backdrop" loading="lazy" style="object-position: 50% 32%"></a>
+    <a data-edit-full="portrait-1" class="big" href="assets/photos/white-tee.webp" data-lb data-in><img data-edit="portrait-1" src="assets/photos/white-tee.webp" srcset="assets/photos/white-tee-400.webp 400w, assets/photos/white-tee-800.webp 800w, assets/photos/white-tee.webp 1024w" sizes="(max-width: 900px) 100vw, 46vw" alt="Alana Lewis headshot, white top" loading="lazy" style="object-position: 50% 14%"></a>
+    <a data-edit-full="portrait-2" href="assets/photos/black-v.webp" data-lb data-in><img data-edit="portrait-2" src="assets/photos/black-v.webp" srcset="assets/photos/black-v-400.webp 400w, assets/photos/black-v-800.webp 800w, assets/photos/black-v.webp 1024w" sizes="(max-width: 900px) 50vw, 24vw" alt="Alana Lewis headshot, black v-neck" loading="lazy" style="object-position: 50% 22%"></a>
+    <a data-edit-full="portrait-3" href="assets/photos/blazer.webp" data-lb data-in><img data-edit="portrait-3" src="assets/photos/blazer.webp" srcset="assets/photos/blazer-400.webp 400w, assets/photos/blazer-800.webp 800w, assets/photos/blazer.webp 1184w" sizes="(max-width: 900px) 50vw, 24vw" alt="Alana Lewis headshot in a black blazer" loading="lazy" style="object-position: 50% 22%"></a>
+    <a data-edit-full="portrait-4" class="wide" href="assets/photos/teal-smile.webp" data-lb data-in><img data-edit="portrait-4" src="assets/photos/teal-smile.webp" srcset="assets/photos/teal-smile-400.webp 400w, assets/photos/teal-smile-800.webp 800w, assets/photos/teal-smile.webp 1024w" sizes="(max-width: 900px) 100vw, 48vw" alt="Alana Lewis headshot, smiling, teal backdrop" loading="lazy" style="object-position: 50% 32%"></a>
   </div>
 </section>
 
@@ -399,17 +401,17 @@
   <img loading="lazy" class="silk ribbon b" src="assets/bg/silk-ribbon.webp" srcset="assets/bg/silk-ribbon-420.webp 420w, assets/bg/silk-ribbon.webp 1057w" sizes="34vw" alt="" aria-hidden="true" style="aspect-ratio: 1057 / 366" data-speed=".05">
   <header><p class="caps">On set · behind the scenes</p><h2 id="st-h">Stills</h2></header>
   <div class="mas" data-mas>
-    <a class="soft wide" href="assets/photos/red-couch.webp" style="--ar: 1440/1579" data-span="2" data-lb data-in><img src="assets/photos/red-couch-800.webp" srcset="assets/photos/red-couch-400.webp 400w, assets/photos/red-couch-800.webp 800w, assets/photos/red-couch.webp 1440w" sizes="(max-width: 900px) 100vw, 50vw" alt="Alana Lewis in a cream cardigan, pearls and green shorts on a red velvet sofa" loading="lazy"></a>
-    <a class="soft" href="assets/photos/yellow.webp" style="--ar: 1440/2248" data-lb data-in><img src="assets/photos/yellow-800.webp" srcset="assets/photos/yellow-400.webp 400w, assets/photos/yellow-800.webp 800w, assets/photos/yellow.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a lime dress, walking through a doorway, on set" loading="lazy" style="object-position: 50% 20%"></a>
-    <a class="soft" href="assets/photos/kitchen.webp" style="--ar: 1440/1354" data-lb data-in><img src="assets/photos/kitchen-800.webp" srcset="assets/photos/kitchen-400.webp 400w, assets/photos/kitchen-800.webp 800w, assets/photos/kitchen.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a floral top reading a newspaper at breakfast, on set" loading="lazy" style="object-position: 60% 40%"></a>
-    <a class="soft" href="assets/photos/tweed-desk.webp" style="--ar: 1179/1482" data-lb data-in><img src="assets/photos/tweed-desk-800.webp" srcset="assets/photos/tweed-desk-400.webp 400w, assets/photos/tweed-desk-800.webp 800w, assets/photos/tweed-desk.webp 1179w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in tweed and pearls at a desk, on set" loading="lazy" style="object-position: 45% 25%"></a>
-    <a class="soft" href="assets/photos/wine.webp" style="--ar: 1157/1455" data-lb data-in><img src="assets/photos/wine-800.webp" srcset="assets/photos/wine-400.webp 400w, assets/photos/wine-800.webp 800w, assets/photos/wine.webp 1157w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis holding a glass of red wine, on set" loading="lazy" style="object-position: 55% 30%"></a>
-    <a class="soft" href="assets/photos/uniform.webp" style="--ar: 1440/1920" data-lb data-in><img src="assets/photos/uniform-800.webp" srcset="assets/photos/uniform-400.webp 400w, assets/photos/uniform-800.webp 800w, assets/photos/uniform.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in an officer's dress uniform, on set" loading="lazy" style="object-position: 50% 20%"></a>
-    <a class="soft" href="assets/photos/bw-table.webp" style="--ar: 1179/809" data-lb data-in><img src="assets/photos/bw-table-800.webp" srcset="assets/photos/bw-table-400.webp 400w, assets/photos/bw-table-800.webp 800w, assets/photos/bw-table.webp 1179w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis at a table by a window, black and white" loading="lazy" style="object-position: 40% 0%"></a>
-    <a class="soft" href="assets/photos/maid.webp" style="--ar: 1440/1920" data-lb data-in><img src="assets/photos/maid-800.webp" srcset="assets/photos/maid-400.webp 400w, assets/photos/maid-800.webp 800w, assets/photos/maid.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a maid's uniform beside a man in a suit, on set" loading="lazy" style="object-position: 35% 25%"></a>
-    <a class="soft" href="assets/photos/ballgown.webp" style="--ar: 1440/1800" data-lb data-in><img src="assets/photos/ballgown-800.webp" srcset="assets/photos/ballgown-400.webp 400w, assets/photos/ballgown-800.webp 800w, assets/photos/ballgown.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a silver ball gown, on set" loading="lazy" style="object-position: 50% 15%"></a>
-    <a class="soft" href="assets/photos/courtroom.webp" style="--ar: 1179/2101" data-lb data-in><img src="assets/photos/courtroom-800.webp" srcset="assets/photos/courtroom-400.webp 400w, assets/photos/courtroom-800.webp 800w, assets/photos/courtroom.webp 1179w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis seated in a courtroom gallery, on set" loading="lazy" style="object-position: 70% 40%"></a>
-    <a class="soft" href="assets/photos/hall-black.webp" style="--ar: 640/1136" data-lb data-in><img src="assets/photos/hall-black-400.webp" srcset="assets/photos/hall-black-400.webp 400w, assets/photos/hall-black.webp 640w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a black dress, behind the scenes" loading="lazy" style="object-position: 50% 20%"></a>
+    <a data-edit-full="still-1" class="soft wide" href="assets/photos/red-couch.webp" style="--ar: 1440/1579" data-span="2" data-lb data-in><img data-edit="still-1" src="assets/photos/red-couch.webp" srcset="assets/photos/red-couch-400.webp 400w, assets/photos/red-couch-800.webp 800w, assets/photos/red-couch.webp 1440w" sizes="(max-width: 900px) 100vw, 50vw" alt="Alana Lewis in a cream cardigan, pearls and green shorts on a red velvet sofa" loading="lazy"></a>
+    <a data-edit-full="still-2" class="soft" href="assets/photos/yellow.webp" style="--ar: 1440/2248" data-lb data-in><img data-edit="still-2" src="assets/photos/yellow.webp" srcset="assets/photos/yellow-400.webp 400w, assets/photos/yellow-800.webp 800w, assets/photos/yellow.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a lime dress, walking through a doorway, on set" loading="lazy" style="object-position: 50% 20%"></a>
+    <a data-edit-full="still-3" class="soft" href="assets/photos/kitchen.webp" style="--ar: 1440/1354" data-lb data-in><img data-edit="still-3" src="assets/photos/kitchen.webp" srcset="assets/photos/kitchen-400.webp 400w, assets/photos/kitchen-800.webp 800w, assets/photos/kitchen.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a floral top reading a newspaper at breakfast, on set" loading="lazy" style="object-position: 60% 40%"></a>
+    <a data-edit-full="still-4" class="soft" href="assets/photos/tweed-desk.webp" style="--ar: 1179/1482" data-lb data-in><img data-edit="still-4" src="assets/photos/tweed-desk.webp" srcset="assets/photos/tweed-desk-400.webp 400w, assets/photos/tweed-desk-800.webp 800w, assets/photos/tweed-desk.webp 1179w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in tweed and pearls at a desk, on set" loading="lazy" style="object-position: 45% 25%"></a>
+    <a data-edit-full="still-5" class="soft" href="assets/photos/wine.webp" style="--ar: 1157/1455" data-lb data-in><img data-edit="still-5" src="assets/photos/wine.webp" srcset="assets/photos/wine-400.webp 400w, assets/photos/wine-800.webp 800w, assets/photos/wine.webp 1157w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis holding a glass of red wine, on set" loading="lazy" style="object-position: 55% 30%"></a>
+    <a data-edit-full="still-6" class="soft" href="assets/photos/uniform.webp" style="--ar: 1440/1920" data-lb data-in><img data-edit="still-6" src="assets/photos/uniform.webp" srcset="assets/photos/uniform-400.webp 400w, assets/photos/uniform-800.webp 800w, assets/photos/uniform.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in an officer's dress uniform, on set" loading="lazy" style="object-position: 50% 20%"></a>
+    <a data-edit-full="still-7" class="soft" href="assets/photos/bw-table.webp" style="--ar: 1179/809" data-lb data-in><img data-edit="still-7" src="assets/photos/bw-table.webp" srcset="assets/photos/bw-table-400.webp 400w, assets/photos/bw-table-800.webp 800w, assets/photos/bw-table.webp 1179w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis at a table by a window, black and white" loading="lazy" style="object-position: 40% 0%"></a>
+    <a data-edit-full="still-8" class="soft" href="assets/photos/maid.webp" style="--ar: 1440/1920" data-lb data-in><img data-edit="still-8" src="assets/photos/maid.webp" srcset="assets/photos/maid-400.webp 400w, assets/photos/maid-800.webp 800w, assets/photos/maid.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a maid's uniform beside a man in a suit, on set" loading="lazy" style="object-position: 35% 25%"></a>
+    <a data-edit-full="still-9" class="soft" href="assets/photos/ballgown.webp" style="--ar: 1440/1800" data-lb data-in><img data-edit="still-9" src="assets/photos/ballgown.webp" srcset="assets/photos/ballgown-400.webp 400w, assets/photos/ballgown-800.webp 800w, assets/photos/ballgown.webp 1440w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a silver ball gown, on set" loading="lazy" style="object-position: 50% 15%"></a>
+    <a data-edit-full="still-10" class="soft" href="assets/photos/courtroom.webp" style="--ar: 1179/2101" data-lb data-in><img data-edit="still-10" src="assets/photos/courtroom.webp" srcset="assets/photos/courtroom-400.webp 400w, assets/photos/courtroom-800.webp 800w, assets/photos/courtroom.webp 1179w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis seated in a courtroom gallery, on set" loading="lazy" style="object-position: 70% 40%"></a>
+    <a data-edit-full="still-11" class="soft" href="assets/photos/hall-black.webp" style="--ar: 640/1136" data-lb data-in><img data-edit="still-11" src="assets/photos/hall-black.webp" srcset="assets/photos/hall-black-400.webp 400w, assets/photos/hall-black.webp 640w" sizes="(max-width: 900px) 50vw, 25vw" alt="Alana Lewis in a black dress, behind the scenes" loading="lazy" style="object-position: 50% 20%"></a>
   </div>
 </section>
 
@@ -420,12 +422,11 @@
       <div><p class="caps">Film · television · training</p><h2 id="rs-h">Resume</h2></div>
       <img style="aspect-ratio: 640 / 128" class="pearls" src="assets/bg/pearls.webp" alt="" aria-hidden="true" loading="lazy">
     </div>
-    <ul class="stats"><li><b>Height</b>5′8″</li><li><b>Hair</b>Brown</li><li><b>Eyes</b>Green</li><li><b>Agent</b>Katelyn Spencer, Trisko Talent</li></ul>
-    <h3>Film &amp; television</h3>
+    <ul class="stats"><li data-edit-if="height"><b>Height</b><span data-edit-detail="height">5′8″</span></li><li data-edit-if="hair"><b>Hair</b><span data-edit-detail="hair">Brown</span></li><li data-edit-if="eyes"><b>Eyes</b><span data-edit-detail="eyes">Green</span></li><li data-edit-if="agent|agency"><b>Agent</b><span data-edit-detail="agent">Katelyn Spencer</span><span data-edit-if="agent+agency">, </span><span data-edit-detail="agency:short">Trisko Talent</span></li></ul>
+    <div data-edit-credits><h3>Film &amp; television</h3>
     <table class="rt"><tbody>
-<!--FILM-->
-      <tr class="lt"><td>The Girl at the Inn</td><td>Large Principal</td><td>Panta Mosleh</td></tr>
-      <tr class="lt"><td>Framing Serena</td><td>Supporting</td><td>Soran Mardookhi</td></tr>
+      <tr class="lt" data-b="Lifetime"><td>The Girl at the Inn</td><td>Large Principal</td><td>Panta Mosleh</td></tr>
+      <tr class="lt" data-b="Lifetime"><td>Framing Serena</td><td>Supporting</td><td>Soran Mardookhi</td></tr>
       <tr><td>Love at 50</td><td>Lead</td><td>Liang Snyder</td></tr>
       <tr><td>Dangerous Vows</td><td>Supporting</td><td>Aurum Media</td></tr>
       <tr><td>Slumdog Gridiron God</td><td>Supporting</td><td>DramaBox</td></tr>
@@ -443,11 +444,9 @@
       <tr><td>Midlife Sparks</td><td>Supporting</td><td>Sivana Lazaro</td></tr>
       <tr><td>Caught in the Act</td><td>Day Player</td><td>Budou Films</td></tr>
       <tr><td>The Butler’s Revenge</td><td>Supporting</td><td>Jessica Kong</td></tr>
-<!--/-->
     </tbody></table>
     <h3>Training</h3>
     <table class="rt"><tbody>
-<!--TRAIN-->
       <tr><td>Casting Workshop</td><td>Tina Marie</td><td>East Van Coaching</td></tr>
       <tr><td>Casting Workshop</td><td>Kris Woz</td><td>East Van Coaching</td></tr>
       <tr><td>Scene Study</td><td>Jill Morrison</td><td>Haven Acting Studios</td></tr>
@@ -456,19 +455,18 @@
       <tr><td>On Camera Audition</td><td>Maia Michaels</td><td>VADA Studios</td></tr>
       <tr><td>Intro to Acting 2 Certificate</td><td>Isaac Keoughan</td><td>VADA Studios</td></tr>
       <tr><td>Intro to Acting 1 Certificate</td><td>Isaac Keoughan</td><td>VADA Studios</td></tr>
-<!--/-->
-    </tbody></table>
-    <a class="box dl" href="assets/docs/Alana-Lewis-Resume.pdf" download>Download resume (PDF)</a>
+    </tbody></table></div>
+    <a class="box dl" data-edit="resume-pdf" href="assets/docs/Alana-Lewis-Resume.pdf" download="Alana-Lewis-Resume.pdf">Download resume (PDF)</a>
   </div>
 </section>
 
 <section class="about" id="about" aria-labelledby="ab-h">
   <div class="about-in">
-    <img src="assets/photos/orange-door-800.webp" srcset="assets/photos/orange-door-400.webp 400w, assets/photos/orange-door-800.webp 800w, assets/photos/orange-door.webp 1072w" sizes="(max-width: 900px) 78vw, 40vw" alt="Alana Lewis in a lace top and cream trousers by a green door on an orange wall" loading="lazy" class="soft" data-in>
+    <img data-edit="about" src="assets/photos/orange-door.webp" srcset="assets/photos/orange-door-400.webp 400w, assets/photos/orange-door-800.webp 800w, assets/photos/orange-door.webp 1072w" sizes="(max-width: 900px) 78vw, 40vw" alt="Alana Lewis in a lace top and cream trousers by a green door on an orange wall" loading="lazy" class="soft" data-in>
     <div data-in>
-      <p class="caps">Vancouver, British Columbia</p>
+      <p class="caps" data-edit-if="location" data-edit-detail="location">Vancouver, British Columbia</p>
       <h2 id="ab-h">About</h2>
-      <p class="lede">Alana Lewis is a Vancouver-based actor working across film, television, vertical series and commercials. Her recent credits include the Lifetime films <i>The Girl at the Inn</i> and <i>Framing Serena</i>, as well as the lead role in <i>Love at&nbsp;50</i>. She has trained at respected studios including VADA Studios, Haven Acting Studios and East Van Coaching. Alana brings a grounded, naturalistic approach to her work and continues to build a diverse body of work across different genres.</p>
+      <p class="lede" data-edit-detail="about">Alana Lewis is a Vancouver-based actor working across film, television, vertical series and commercials. Her recent credits include the Lifetime films <i>The Girl at the Inn</i> and <i>Framing Serena</i>, as well as the lead role in <i>Love at 50</i>. She has trained at respected studios including VADA Studios, Haven Acting Studios and East Van Coaching. Alana brings a grounded, naturalistic approach to her work and continues to build a diverse body of work across different genres.</p>
     </div>
   </div>
 </section>
@@ -482,18 +480,23 @@
     <p class="caps">Casting &amp; bookings</p>
     <h2 id="bk-h">Contact</h2>
     <ul class="rep">
-      <li><span>Agent</span><span>Katelyn Spencer, Trisko Talent<span class="lg"> Management</span></span></li>
-      <li><span>Email</span><a data-mail="katelyn|triskotalent.com" href="https://triskotalent.com" rel="noopener" target="_blank">triskotalent.com</a></li>
-      <li><span>Phone</span><a data-tel="604-637-7009" href="https://triskotalent.com" rel="noopener" target="_blank">Agency line</a></li>
+      <li data-edit-if="agent|agency"><span>Agent</span><span><span data-edit-detail="agent">Katelyn Spencer</span><span data-edit-if="agent+agency">, </span><span data-edit-detail="agency:short">Trisko Talent</span><span class="lg" data-edit-detail="agency:suffix"> Management</span></span></li>
+      <li><span>Email</span><a data-mail="katelyn|triskotalent.com" data-edit-detail="email" href="#contact">Email</a></li>
+      <li data-edit-if="phone"><span>Phone</span><a data-tel="604-637-7009" data-edit-detail="phone" href="#contact">Phone</a></li>
     </ul>
-    <a class="box" data-mail-btn="katelyn|triskotalent.com" href="https://triskotalent.com" rel="noopener" target="_blank">Email Katelyn</a>
+    <a class="box" data-mail-btn="katelyn|triskotalent.com" data-edit-detail="email" href="#contact"><span>Email <span data-edit-detail="agent:first">Katelyn</span></span></a>
   </div>
   <div class="foot">
     <div class="icons">
-      <a href="https://www.instagram.com/alanamarielewis" rel="noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
-      <a href="https://www.imdb.com/name/nm14495930" rel="noopener" target="_blank" aria-label="IMDb"><svg viewBox="0 0 24 24"><rect x="1.5" y="6" width="21" height="12" rx="2.2" fill="currentColor"/><text x="12" y="15.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8" fill="#1c1612">IMDb</text></svg></a>
+      <a data-edit-if="instagram" data-edit-detail="instagram" href="https://www.instagram.com/alanamarielewis" rel="noopener" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a data-edit-if="imdb" data-edit-detail="imdb" href="https://www.imdb.com/name/nm14495930" rel="noopener" target="_blank" aria-label="IMDb"><svg viewBox="0 0 24 24"><rect x="1.5" y="6" width="21" height="12" rx="2.2" fill="currentColor"/><text x="12" y="15.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8" fill="#1c1612">IMDb</text></svg></a>
+      <a data-edit-if="tiktok" data-edit-detail="tiktok" href="#" rel="noopener" target="_blank" aria-label="TikTok" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M13.5 3.5v11.8a3.7 3.7 0 1 1-3.7-3.7M13.5 3.5c.3 2.9 2.2 4.7 5 4.9"/></svg></a>
+      <a data-edit-if="youtube" data-edit-detail="youtube" href="#" rel="noopener" target="_blank" aria-label="YouTube" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a>
+      <a data-edit-if="facebook" data-edit-detail="facebook" href="#" rel="noopener" target="_blank" aria-label="Facebook" hidden=""><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.500c0-.9.3-1.500 1.600-1.500h1.600V4.200C16.500 4.100 15.600 4 14.600 4c-2.400 0-4 1.400-4 4.100v2.300H8v3h2.600V21z"/></svg></a>
+      <a data-edit-if="casting" data-edit-detail="casting" href="#" rel="noopener" target="_blank" aria-label="Casting profile" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="8.200" r="3.700"/><path d="M4.800 20c.5-4 3.400-6 7.200-6s6.700 2 7.200 6"/></svg></a>
+      <a data-edit-if="website" data-edit-detail="website" href="#" rel="noopener" target="_blank" aria-label="Website" hidden=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="8.800"/><path d="M3.200 12h17.600M12 3.200c5 5.300 5 12.300 0 17.600M12 3.200c-5 5.300-5 12.300 0 17.600"/></svg></a>
     </div>
-    <p class="colophon"><span class="pc">Headshots: Jason Benson · Stills &amp; behind the scenes: Oscar Leo</span>&copy; 2026 Alana Lewis <span class="built-by">Website concept by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a> · not Alana Lewis's official site</span></p>
+    <p class="colophon"><span class="pc" data-edit-if="photocredits" data-edit-detail="photocredits">Headshots: Jason Benson · Stills &amp; behind the scenes: Oscar Leo</span>&copy; 2026 Alana Lewis <span class="built-by">Built by Harrison Keen, <a href="https://harrisonkeen.tech/websites/" rel="noopener">harrisonkeen.tech</a></span></p>
   </div>
   </div>
 </footer>
@@ -502,7 +505,7 @@
   // Agency email + phone are put together here so they aren't sitting in the raw HTML for scrapers.
   document.querySelectorAll('[data-mail]').forEach(a => { const [u, d] = a.dataset.mail.split('|'); a.href = 'mailto:' + u + '@' + d; a.textContent = u + '@' + d; a.removeAttribute('target'); });
   document.querySelectorAll('[data-mail-btn]').forEach(a => { const [u, d] = a.dataset.mailBtn.split('|'); a.href = 'mailto:' + u + '@' + d + '?subject=Alana%20Lewis'; a.removeAttribute('target'); });
-  document.querySelectorAll('[data-tel]').forEach(a => { a.href = 'tel:+1' + a.dataset.tel.replace(/\D/g, ''); a.textContent = a.dataset.tel; a.removeAttribute('target'); });
+  document.querySelectorAll('[data-tel]').forEach(a => { const t = a.dataset.tel.trim(); a.href = 'tel:' + (t[0] === '+' ? '+' : '+1') + t.replace(/\D/g, ''); a.textContent = a.dataset.tel; a.removeAttribute('target'); });
   // nav: turns solid past the hero; phone menu sheet
   (() => { const nav = document.querySelector('.nav'), hero = document.querySelector('.hero'), btn = nav.querySelector('.menu-btn'), sheet = document.getElementById('sheet');
     new IntersectionObserver(([e]) => nav.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);

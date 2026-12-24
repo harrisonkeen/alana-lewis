@@ -2,7 +2,7 @@
    [data-in]        gets .in the first time it is 15% on screen.
    a[data-lb]       opens its href in the lightbox; arrows / keys / swipes cycle through the page's data-lb links.
    [data-speed]     drifts with scroll (translateY = speed × distance from the viewport centre), desktop only.
-   .player + [data-play]  clip picker: a button with data-play="<mp4 path>" (+ data-poster, data-title) loads that clip
+   .player + [data-play]  clip picker: a button with data-play="<mp4 path>" loads that clip
                     into the player (poster + Play until clicked, then an inline <video>) and marks itself "Now playing".
    [data-hscroll]   a tall section whose sticky child's .track slides sideways as you scroll through it (desktop). */
 (() => {
@@ -26,11 +26,19 @@
     const btns = $$('[data-play]', scope);
     const frame = player.querySelector('.player-frame');
     const label = player.querySelector('.player-now');
+    // the reel's src, poster and data-dur (seconds) sit on the button itself so the client editor can swap them
+    btns.forEach(b => {
+      const d = +b.dataset.dur || 0, len = scope.querySelector('.len');
+      Object.assign(b.dataset, { play: b.getAttribute('src'), poster: b.getAttribute('poster'),
+        title: `${scope.querySelector('h2').textContent.trim()} · ${Math.floor(d / 60)}:${String(d % 60).padStart(2, '0')}` });
+      if (len && d) len.textContent = d < 60 ? `${d} sec` : `${Math.floor(d / 60)} min${d % 60 ? ' ' + d % 60 : ''}`;
+    });
+    const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     const load = (b, auto) => {
       btns.forEach(x => { x.classList.toggle('on', auto && x === b); x.setAttribute('aria-pressed', auto && x === b); });
       if (label) label.textContent = b.dataset.title;
       if (!auto) { // poster + play button until someone presses play
-        frame.innerHTML = `<button class="player-start" aria-label="Play ${b.dataset.title}"><img src="${b.dataset.poster}" alt="" loading="lazy"><span class="player-btn"><i></i>Play</span></button>`;
+        frame.innerHTML = `<button class="player-start" aria-label="Play ${esc(b.dataset.title)}"><img src="${b.dataset.poster}" alt="" loading="lazy"><span class="player-btn"><i></i>Play</span></button>`;
         frame.querySelector('button').addEventListener('click', () => load(b, true));
         return;
       }

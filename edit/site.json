@@ -1,0 +1,421 @@
+{
+  "version": 1,
+  "clientNote": "You can also change your agent details, profile links, stats, About text and resume PDF, all under Details. The photo behind Contact is custom-framed, so it isn't in the editor. If you'd like it changed, just let me know.",
+  "slots": [
+    {
+      "id": "hero",
+      "label": "Main photo (top of page)",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.8,
+      "variants": [
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "portrait-1",
+      "label": "Portrait 1",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.8,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "portrait-2",
+      "label": "Portrait 2",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.8,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "portrait-3",
+      "label": "Portrait 3",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.8,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "portrait-4",
+      "label": "Portrait 4",
+      "kind": "image",
+      "orientation": "landscape",
+      "aspect": 1.6,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-1",
+      "label": "Still 1",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.912,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-2",
+      "label": "Still 2",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.6406,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-3",
+      "label": "Still 3",
+      "kind": "image",
+      "orientation": "landscape",
+      "aspect": 1.0635,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-4",
+      "label": "Still 4",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.7955,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-5",
+      "label": "Still 5",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.7952,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-6",
+      "label": "Still 6",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.75,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-7",
+      "label": "Still 7",
+      "kind": "image",
+      "orientation": "landscape",
+      "aspect": 1.4574,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-8",
+      "label": "Still 8",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.75,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-9",
+      "label": "Still 9",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.8,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-10",
+      "label": "Still 10",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.5612,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "still-11",
+      "label": "Still 11",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.5634,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "about",
+      "label": "About photo",
+      "kind": "image",
+      "orientation": "portrait",
+      "aspect": 0.8,
+      "variants": [
+        400,
+        800
+      ],
+      "captions": []
+    },
+    {
+      "id": "reel",
+      "label": "Reel",
+      "kind": "video",
+      "orientation": "portrait",
+      "variants": [],
+      "captions": [
+        {
+          "id": "title",
+          "label": "Heading",
+          "max": 30
+        },
+        {
+          "id": "year",
+          "label": "Small line above it (e.g. the year)",
+          "max": 30
+        }
+      ]
+    },
+    {
+      "id": "resume-pdf",
+      "label": "Resume PDF (the download button)",
+      "kind": "file"
+    }
+  ],
+  "details": [
+    {
+      "id": "contact",
+      "label": "Agent & contact",
+      "note": "If a box is left empty, that line disappears from your page.",
+      "fields": [
+        {
+          "id": "agent",
+          "label": "Agent name",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "id": "agency",
+          "label": "Agency",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "id": "email",
+          "label": "Contact email",
+          "type": "email",
+          "hint": "Shown publicly. The Email button writes to this address."
+        },
+        {
+          "id": "phone",
+          "label": "Phone",
+          "type": "phone",
+          "hint": "Shown publicly.",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "label": "Profile links",
+      "note": "Each link you fill in shows as an icon at the bottom of your page.",
+      "fields": [
+        {
+          "id": "instagram",
+          "label": "Instagram",
+          "type": "url",
+          "hosts": [
+            "instagram.com"
+          ],
+          "optional": true
+        },
+        {
+          "id": "imdb",
+          "label": "IMDb",
+          "type": "url",
+          "hosts": [
+            "imdb.com"
+          ],
+          "optional": true
+        },
+        {
+          "id": "tiktok",
+          "label": "TikTok",
+          "type": "url",
+          "hosts": [
+            "tiktok.com"
+          ],
+          "optional": true
+        },
+        {
+          "id": "youtube",
+          "label": "YouTube",
+          "type": "url",
+          "hosts": [
+            "youtube.com",
+            "youtu.be"
+          ],
+          "optional": true
+        },
+        {
+          "id": "facebook",
+          "label": "Facebook",
+          "type": "url",
+          "hosts": [
+            "facebook.com"
+          ],
+          "optional": true
+        },
+        {
+          "id": "casting",
+          "label": "Casting profile (Actors Access, Casting Workbook…)",
+          "type": "url",
+          "optional": true
+        },
+        {
+          "id": "website",
+          "label": "Another website",
+          "type": "url",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "stats",
+      "label": "Stats",
+      "fields": [
+        {
+          "id": "height",
+          "label": "Height",
+          "type": "text",
+          "max": 20,
+          "optional": true
+        },
+        {
+          "id": "hair",
+          "label": "Hair",
+          "type": "text",
+          "max": 30,
+          "optional": true
+        },
+        {
+          "id": "eyes",
+          "label": "Eyes",
+          "type": "text",
+          "max": 30,
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "words",
+      "label": "About & small text",
+      "fields": [
+        {
+          "id": "about",
+          "label": "About",
+          "type": "long",
+          "max": 1200,
+          "hint": "Put *stars* around a title to make it italic. Leave an empty line to start a new paragraph."
+        },
+        {
+          "id": "location",
+          "label": "Line above About",
+          "type": "text",
+          "max": 50,
+          "optional": true
+        },
+        {
+          "id": "roles",
+          "label": "Line under your name",
+          "type": "list",
+          "max": 50,
+          "sep": "<b>·</b>",
+          "hint": "Separate with commas."
+        },
+        {
+          "id": "photocredits",
+          "label": "Photo credits (bottom of page)",
+          "type": "text",
+          "max": 140,
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "credits": {
+    "fields": [
+      {
+        "id": "title",
+        "label": "Title (or class)"
+      },
+      {
+        "id": "role",
+        "label": "Role (or teacher)"
+      },
+      {
+        "id": "detail",
+        "label": "Director, company or studio"
+      },
+      {
+        "id": "badge",
+        "label": "Small gold tag, e.g. Lifetime (optional)"
+      }
+    ],
+    "heading": "<h3>{heading}</h3>",
+    "row": "<tr{#badge} class=\"lt\" data-b=\"{badge}\"{/badge}><td>{title}</td><td>{role}</td><td>{detail}</td></tr>",
+    "group": "{heading}\n    <table class=\"rt\"><tbody>\n      {first}{rest}\n    </tbody></table>",
+    "columns": null,
+    "column": null,
+    "joiner": "\n    ",
+    "rowJoiner": "\n      "
+  }
+}

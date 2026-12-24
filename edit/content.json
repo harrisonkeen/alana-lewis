@@ -1,0 +1,540 @@
+{
+  "version": 1,
+  "slots": {
+    "hero": {
+      "src": "assets/photos/blue-tank.webp",
+      "srcset": [
+        [
+          "assets/photos/blue-tank-800.webp",
+          800
+        ],
+        [
+          "assets/photos/blue-tank.webp",
+          1024
+        ]
+      ],
+      "alt": "Alana Lewis headshot against a blue wall",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "portrait-1": {
+      "src": "assets/photos/white-tee.webp",
+      "srcset": [
+        [
+          "assets/photos/white-tee-400.webp",
+          400
+        ],
+        [
+          "assets/photos/white-tee-800.webp",
+          800
+        ],
+        [
+          "assets/photos/white-tee.webp",
+          1024
+        ]
+      ],
+      "alt": "Alana Lewis headshot, white top",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "portrait-2": {
+      "src": "assets/photos/black-v.webp",
+      "srcset": [
+        [
+          "assets/photos/black-v-400.webp",
+          400
+        ],
+        [
+          "assets/photos/black-v-800.webp",
+          800
+        ],
+        [
+          "assets/photos/black-v.webp",
+          1024
+        ]
+      ],
+      "alt": "Alana Lewis headshot, black v-neck",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "portrait-3": {
+      "src": "assets/photos/blazer.webp",
+      "srcset": [
+        [
+          "assets/photos/blazer-400.webp",
+          400
+        ],
+        [
+          "assets/photos/blazer-800.webp",
+          800
+        ],
+        [
+          "assets/photos/blazer.webp",
+          1184
+        ]
+      ],
+      "alt": "Alana Lewis headshot in a black blazer",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "portrait-4": {
+      "src": "assets/photos/teal-smile.webp",
+      "srcset": [
+        [
+          "assets/photos/teal-smile-400.webp",
+          400
+        ],
+        [
+          "assets/photos/teal-smile-800.webp",
+          800
+        ],
+        [
+          "assets/photos/teal-smile.webp",
+          1024
+        ]
+      ],
+      "alt": "Alana Lewis headshot, smiling, teal backdrop",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-1": {
+      "src": "assets/photos/red-couch.webp",
+      "srcset": [
+        [
+          "assets/photos/red-couch-400.webp",
+          400
+        ],
+        [
+          "assets/photos/red-couch-800.webp",
+          800
+        ],
+        [
+          "assets/photos/red-couch.webp",
+          1440
+        ]
+      ],
+      "alt": "Alana Lewis in a cream cardigan, pearls and green shorts on a red velvet sofa",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-2": {
+      "src": "assets/photos/yellow.webp",
+      "srcset": [
+        [
+          "assets/photos/yellow-400.webp",
+          400
+        ],
+        [
+          "assets/photos/yellow-800.webp",
+          800
+        ],
+        [
+          "assets/photos/yellow.webp",
+          1440
+        ]
+      ],
+      "alt": "Alana Lewis in a lime dress, walking through a doorway, on set",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-3": {
+      "src": "assets/photos/kitchen.webp",
+      "srcset": [
+        [
+          "assets/photos/kitchen-400.webp",
+          400
+        ],
+        [
+          "assets/photos/kitchen-800.webp",
+          800
+        ],
+        [
+          "assets/photos/kitchen.webp",
+          1440
+        ]
+      ],
+      "alt": "Alana Lewis in a floral top reading a newspaper at breakfast, on set",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-4": {
+      "src": "assets/photos/tweed-desk.webp",
+      "srcset": [
+        [
+          "assets/photos/tweed-desk-400.webp",
+          400
+        ],
+        [
+          "assets/photos/tweed-desk-800.webp",
+          800
+        ],
+        [
+          "assets/photos/tweed-desk.webp",
+          1179
+        ]
+      ],
+      "alt": "Alana Lewis in tweed and pearls at a desk, on set",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-5": {
+      "src": "assets/photos/wine.webp",
+      "srcset": [
+        [
+          "assets/photos/wine-400.webp",
+          400
+        ],
+        [
+          "assets/photos/wine-800.webp",
+          800
+        ],
+        [
+          "assets/photos/wine.webp",
+          1157
+        ]
+      ],
+      "alt": "Alana Lewis holding a glass of red wine, on set",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-6": {
+      "src": "assets/photos/uniform.webp",
+      "srcset": [
+        [
+          "assets/photos/uniform-400.webp",
+          400
+        ],
+        [
+          "assets/photos/uniform-800.webp",
+          800
+        ],
+        [
+          "assets/photos/uniform.webp",
+          1440
+        ]
+      ],
+      "alt": "Alana Lewis in an officer's dress uniform, on set",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-7": {
+      "src": "assets/photos/bw-table.webp",
+      "srcset": [
+        [
+          "assets/photos/bw-table-400.webp",
+          400
+        ],
+        [
+          "assets/photos/bw-table-800.webp",
+          800
+        ],
+        [
+          "assets/photos/bw-table.webp",
+          1179
+        ]
+      ],
+      "alt": "Alana Lewis at a table by a window, black and white",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-8": {
+      "src": "assets/photos/maid.webp",
+      "srcset": [
+        [
+          "assets/photos/maid-400.webp",
+          400
+        ],
+        [
+          "assets/photos/maid-800.webp",
+          800
+        ],
+        [
+          "assets/photos/maid.webp",
+          1440
+        ]
+      ],
+      "alt": "Alana Lewis in a maid's uniform beside a man in a suit, on set",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-9": {
+      "src": "assets/photos/ballgown.webp",
+      "srcset": [
+        [
+          "assets/photos/ballgown-400.webp",
+          400
+        ],
+        [
+          "assets/photos/ballgown-800.webp",
+          800
+        ],
+        [
+          "assets/photos/ballgown.webp",
+          1440
+        ]
+      ],
+      "alt": "Alana Lewis in a silver ball gown, on set",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-10": {
+      "src": "assets/photos/courtroom.webp",
+      "srcset": [
+        [
+          "assets/photos/courtroom-400.webp",
+          400
+        ],
+        [
+          "assets/photos/courtroom-800.webp",
+          800
+        ],
+        [
+          "assets/photos/courtroom.webp",
+          1179
+        ]
+      ],
+      "alt": "Alana Lewis seated in a courtroom gallery, on set",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "still-11": {
+      "src": "assets/photos/hall-black.webp",
+      "srcset": [
+        [
+          "assets/photos/hall-black-400.webp",
+          400
+        ],
+        [
+          "assets/photos/hall-black.webp",
+          640
+        ]
+      ],
+      "alt": "Alana Lewis in a black dress, behind the scenes",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "about": {
+      "src": "assets/photos/orange-door.webp",
+      "srcset": [
+        [
+          "assets/photos/orange-door-400.webp",
+          400
+        ],
+        [
+          "assets/photos/orange-door-800.webp",
+          800
+        ],
+        [
+          "assets/photos/orange-door.webp",
+          1072
+        ]
+      ],
+      "alt": "Alana Lewis in a lace top and cream trousers by a green door on an orange wall",
+      "captions": {},
+      "poster": null,
+      "link": null
+    },
+    "reel": {
+      "src": "assets/video/reel.mp4",
+      "srcset": [],
+      "poster": {
+        "src": "assets/video/reel-70.webp",
+        "srcset": []
+      },
+      "duration": 168,
+      "captions": {
+        "title": "Vertical Demo Reel",
+        "year": "2026"
+      },
+      "link": null
+    },
+    "resume-pdf": {
+      "src": "assets/docs/Alana-Lewis-Resume.pdf"
+    }
+  },
+  "details": {
+    "agent": "Katelyn Spencer",
+    "agency": "Trisko Talent Management",
+    "email": "katelyn@triskotalent.com",
+    "phone": "604-637-7009",
+    "instagram": "https://www.instagram.com/alanamarielewis",
+    "imdb": "https://www.imdb.com/name/nm14495930",
+    "tiktok": "",
+    "youtube": "",
+    "facebook": "",
+    "casting": "",
+    "website": "",
+    "height": "5′8″",
+    "hair": "Brown",
+    "eyes": "Green",
+    "location": "Vancouver, British Columbia",
+    "roles": "Film, Television, Commercial",
+    "photocredits": "Headshots: Jason Benson · Stills & behind the scenes: Oscar Leo",
+    "about": "Alana Lewis is a Vancouver-based actor working across film, television, vertical series and commercials. Her recent credits include the Lifetime films *The Girl at the Inn* and *Framing Serena*, as well as the lead role in *Love at 50*. She has trained at respected studios including VADA Studios, Haven Acting Studios and East Van Coaching. Alana brings a grounded, naturalistic approach to her work and continues to build a diverse body of work across different genres."
+  },
+  "credits": [
+    {
+      "heading": "Film & television",
+      "rows": [
+        {
+          "title": "The Girl at the Inn",
+          "role": "Large Principal",
+          "detail": "Panta Mosleh",
+          "badge": "Lifetime"
+        },
+        {
+          "title": "Framing Serena",
+          "role": "Supporting",
+          "detail": "Soran Mardookhi",
+          "badge": "Lifetime"
+        },
+        {
+          "title": "Love at 50",
+          "role": "Lead",
+          "detail": "Liang Snyder"
+        },
+        {
+          "title": "Dangerous Vows",
+          "role": "Supporting",
+          "detail": "Aurum Media"
+        },
+        {
+          "title": "Slumdog Gridiron God",
+          "role": "Supporting",
+          "detail": "DramaBox"
+        },
+        {
+          "title": "Mr. & Mrs. Adams",
+          "role": "Supporting",
+          "detail": "MiniShort"
+        },
+        {
+          "title": "Air Force Queen",
+          "role": "Supporting Lead",
+          "detail": "Roxy Shah / Vixtar Studio"
+        },
+        {
+          "title": "Her Last Tear",
+          "role": "Principal",
+          "detail": "Enyi Zhu"
+        },
+        {
+          "title": "Angel Demon",
+          "role": "Supporting",
+          "detail": "Eric Zhang / Sparkland Pictures"
+        },
+        {
+          "title": "Ballerina’s Revenge",
+          "role": "Principal",
+          "detail": "Budou Film"
+        },
+        {
+          "title": "Undress a Billionaire",
+          "role": "Principal",
+          "detail": "Panta Mosleh"
+        },
+        {
+          "title": "Frog Billionare",
+          "role": "Supporting",
+          "detail": "Budou Film"
+        },
+        {
+          "title": "Footlights",
+          "role": "Supporting",
+          "detail": "HJA Films"
+        },
+        {
+          "title": "Three Good Brothers",
+          "role": "Supporting",
+          "detail": "Dom Cutrupi"
+        },
+        {
+          "title": "My Heart Dies From Home",
+          "role": "Supporting",
+          "detail": "Shu Zhu"
+        },
+        {
+          "title": "Breaking Chains for A New Life",
+          "role": "Supporting",
+          "detail": "Vivian P"
+        },
+        {
+          "title": "Midlife Sparks",
+          "role": "Supporting",
+          "detail": "Sivana Lazaro"
+        },
+        {
+          "title": "Caught in the Act",
+          "role": "Day Player",
+          "detail": "Budou Films"
+        },
+        {
+          "title": "The Butler’s Revenge",
+          "role": "Supporting",
+          "detail": "Jessica Kong"
+        }
+      ]
+    },
+    {
+      "heading": "Training",
+      "rows": [
+        {
+          "title": "Casting Workshop",
+          "role": "Tina Marie",
+          "detail": "East Van Coaching"
+        },
+        {
+          "title": "Casting Workshop",
+          "role": "Kris Woz",
+          "detail": "East Van Coaching"
+        },
+        {
+          "title": "Scene Study",
+          "role": "Jill Morrison",
+          "detail": "Haven Acting Studios"
+        },
+        {
+          "title": "Advanced Audition Tech",
+          "role": "Maia Michaels",
+          "detail": "VADA Studios"
+        },
+        {
+          "title": "Scene Study Intensive",
+          "role": "Chris Shields",
+          "detail": "VADA Studios"
+        },
+        {
+          "title": "On Camera Audition",
+          "role": "Maia Michaels",
+          "detail": "VADA Studios"
+        },
+        {
+          "title": "Intro to Acting 2 Certificate",
+          "role": "Isaac Keoughan",
+          "detail": "VADA Studios"
+        },
+        {
+          "title": "Intro to Acting 1 Certificate",
+          "role": "Isaac Keoughan",
+          "detail": "VADA Studios"
+        }
+      ]
+    }
+  ]
+}
