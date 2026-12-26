@@ -411,7 +411,7 @@
       }
     ],
     "heading": "<h3>{heading}</h3>",
-    "row": "<tr{#badge} class=\"lt\" data-b=\"{badge}\"{/badge}><td>{title}</td><td>{role}</td><td>{detail}</td></tr>",
+    "row": "<tr{#badge} class=\"lt\"{/badge}><td{#badge} data-b=\"{badge}\"{/badge}>{title}</td><td>{role}</td><td>{detail}</td></tr>",
     "group": "{heading}\n    <table class=\"rt\"><tbody>\n      {first}{rest}\n    </tbody></table>",
     "columns": null,
     "column": null,
